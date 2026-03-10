@@ -1,0 +1,93 @@
+[2026-03-04 10:04:40 UTC] [INFO] Checking for exposed secrets in .env files...
+[2026-03-04 10:04:42 UTC] [INFO] No exposed secrets found
+[2026-03-04 10:04:42 UTC] [INFO] Checking for unverified skills...
+[2026-03-04 10:04:42 UTC] [INFO] Checking permission manifest for academic-writing...
+[2026-03-04 10:04:42 UTC] [INFO] No permission manifest found for academic-writing (optional)
+[2026-03-04 10:04:42 UTC] [INFO] Checking permission manifest for agent-builder...
+[2026-03-04 10:04:42 UTC] [INFO] No permission manifest found for agent-builder (optional)
+[2026-03-04 10:04:42 UTC] [INFO] Checking permission manifest for agent-directory...
+[2026-03-04 10:04:42 UTC] [INFO] No permission manifest found for agent-directory (optional)
+[2026-03-04 10:04:42 UTC] [INFO] Checking permission manifest for agent-security-monitor...
+[2026-03-04 10:04:42 UTC] [INFO] Permission manifest found for agent-security-monitor: Scan agent environment for security vulnerabilities and suspicious activity
+[2026-03-04 10:04:42 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/agent-security-monitor/scripts/security-monitor.sh: 000
+[2026-03-04 10:04:42 UTC] [INFO] Checking permission manifest for agent-team-orchestration...
+[2026-03-04 10:04:42 UTC] [INFO] No permission manifest found for agent-team-orchestration (optional)
+[2026-03-04 10:04:42 UTC] [INFO] Checking permission manifest for ai-agent-helper...
+[2026-03-04 10:04:42 UTC] [INFO] No permission manifest found for ai-agent-helper (optional)
+[2026-03-04 10:04:42 UTC] [INFO] Checking permission manifest for ai-productivity-audit...
+[2026-03-04 10:04:42 UTC] [INFO] No permission manifest found for ai-productivity-audit (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for business-writing...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for business-writing (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for calendar...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for calendar (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for cctv-news-fetcher...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for cctv-news-fetcher (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/cctv-news-fetcher/scripts/news_crawler.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for code-review...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for code-review (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for communication-skill...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for communication-skill (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for content-generation...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for content-generation (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for content-ideas-free...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for content-ideas-free (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for copywriter...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for copywriter (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for daily-ai-news-skill...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for daily-ai-news-skill (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for day-reflection...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for day-reflection (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for diary-builder...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for diary-builder (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Checking permission manifest for elite-longterm-memory-local...
+[2026-03-04 10:04:43 UTC] [INFO] No permission manifest found for elite-longterm-memory-local (optional)
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/bin/test.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/bin/memory.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/bin/init.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/dist/pako_inflate.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/dist/pako_deflate.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/dist/pako.min.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/dist/pako_deflate.min.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/dist/pako.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/dist/pako_inflate.min.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/index.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/inflate.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/deflate.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/utils/strings.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/utils/common.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/constants.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/inflate.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/deflate.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/crc32.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/zstream.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/inffast.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/adler32.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/inftrees.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/trees.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/gzheader.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pako/lib/zlib/messages.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/jws/index.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/jws/lib/tostring.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/jws/lib/sign-stream.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/jws/lib/verify-stream.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/jws/lib/data-stream.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pend/test.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/pend/index.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/fd-slicer/test/test.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/fd-slicer/index.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/find-replace/dist/index.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/oneOf.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/references/internal.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/references/index.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/references/external.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/references/utils.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/object.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/index.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/nullable.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/ifThenElse.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/array.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/deserialize.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/allOf.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/enum.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/anyOf.js: 000
+[2026-03-04 10:04:43 UTC] [INFO] Unusual permissions on /Users/kualshown/.openclaw/workspace/skills/elite-longterm-memory-local/node_modules/json-schema-to-ts/lib/types/parse-schema/singleType.js: 000

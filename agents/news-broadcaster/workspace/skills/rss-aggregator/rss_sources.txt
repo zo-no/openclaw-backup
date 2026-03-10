@@ -1,0 +1,4 @@
+# AI新闻RSS源
+https://www.leiphone.com/feed
+https://www.ithome.com/rss/
+https://www.infoq.cn/feed

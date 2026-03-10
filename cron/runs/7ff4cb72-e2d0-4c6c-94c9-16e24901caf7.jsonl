@@ -1,0 +1,1 @@
+{"ts":1772348580064,"jobId":"7ff4cb72-e2d0-4c6c-94c9-16e24901caf7","action":"finished","status":"error","error":"cron: job execution timed out","deliveryStatus":"unknown","runAtMs":1772348460028,"durationMs":120020,"nextRunAtMs":1772350200000}

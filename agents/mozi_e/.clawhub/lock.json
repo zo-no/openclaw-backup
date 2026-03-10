@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "skills": {
+    "feishu-card": {
+      "version": "1.4.11",
+      "installedAt": 1772700670446
+    },
+    "github": {
+      "version": "1.0.0",
+      "installedAt": 1772801614299
+    },
+    "database-operations": {
+      "version": "1.0.0",
+      "installedAt": 1772801622798
+    },
+    "logging-observability": {
+      "version": "0.1.0",
+      "installedAt": 1772801628707
+    },
+    "mcp-server-discovery": {
+      "version": "1.0.0",
+      "installedAt": 1772801639570
+    },
+    "code-review": {
+      "version": "1.0.0",
+      "installedAt": 1772801648636
+    },
+    "csv-pipeline": {
+      "version": "1.0.0",
+      "installedAt": 1772801655982
+    },
+    "data-analyst": {
+      "version": "1.0.0",
+      "installedAt": 1772801662007
+    },
+    "automation-workflows": {
+      "version": "0.1.0",
+      "installedAt": 1772801681288
+    },
+    "weather": {
+      "version": "1.0.0",
+      "installedAt": 1772801687637
+    },
+    "news-aggregator": {
+      "version": "1.0.3",
+      "installedAt": 1772801723092
+    }
+  }
+}

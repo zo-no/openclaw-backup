@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEO审批Dashboard - 螺旋叙事号</title>
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- 图标库 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- 现代设计系统 -->
+  <link rel="stylesheet" href="design-system.css">
+  <!-- 主样式 -->
+  <style>
+    /* =========== 组件样式 =========== */
+    
+    /* 1. 顶部导航栏 */
+    .header {
+      background: linear-gradient(135deg, 
+        var(--primary) 0%, 
+        var(--brand-purple) 100%);
+      color: var(--primary-foreground);
+      padding: var(--space-6) var(--space-8);
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .header .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .header .logo-icon {
+      font-size: 1.75rem;
+      color: #34a853;
+    }
+    
+    /* 2. 统计卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-6);
+      margin: var(--space-8) 0;
+    }
+    
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow);
+      transition: all 0.25s var(--ease-in-out);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+    
+    .stat-card.pending::before { background: var(--warning); }
+    .stat-card.approved::before { background: var(--success); }
+    .stat-card.in-progress::before { background: var(--info); }
+    .stat-card.rejected::before { background: var(--danger); }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+    
+    .stat-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+    
+    .stat-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+    
+    .stat-icon.pending {
+      background: var(--warning-light);
+      color: var(--warning);
+    }
+    
+    .stat-icon.approved {
+      background: var(--success-light);
+      color: var(--success);
+    }
+    
+    .stat-icon.in-progress {
+      background: var(--info-light);
+      color: var(--info);
+    }
+    
+    .stat-icon.rejected {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+    
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      font-weight: 500;
+    }
+    
+    /* 3. 文档表格 */
+    .documents-section {
+      margin: var(--space-12) 0;
+    }
+    
+    .documents-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .filters {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card-bg);
+      color: var(--muted-foreground);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s var(--ease-in-out);
+    }
+    
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    
+    .documents-table {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    
+    .documents-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .documents-table th {
+      background: var(--secondary);
+      padding: var(--space-4) var(--space-6);
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .documents-table td {
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--border-light);
+      transition: background 0.15s var(--ease-in-out);
+    }
+    
+    .documents-table tr:hover td {
+      background: var(--secondary);
+    }
+    
+    .document-title {
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    
+    .document-meta {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+    
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      background: var(--secondary);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .status-badge {
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .status-pending { background: var(--warning-light); color: var(--warning); }
+    .status-approved { background: var(--success-light); color: var(--success); }
+    .status-in-progress { background: var(--info-light); color: var(--info); }
+    .status-rejected { background: var(--danger-light); color: var(--danger); }
+    
+    /* 4. 按钮样式 */
+    .action-buttons {
+      display: flex;
+      gap: var(--space-3);
+    }
+    
+    .btn {
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s var(--ease-in-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .btn-icon {
+      font-size: 0.875rem;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    
+    .btn-primary:hover {
+      background: color-mix(in oklch, var(--primary) 90%, black);
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    
+    .btn-secondary:hover {
+      background: color-mix(in oklch, var(--secondary) 90%, black);
+      border-color: var(--primary);
+    }
+    
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background: color-mix(in oklch, var(--success) 90%, black);
+    }
+    
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background: color-mix(in oklch, var(--danger) 90%, black);
+    }
+    
+    /* 5. 状态颜色条 */
+    .status-summary {
+      display: flex;
+      gap: var(--space-2);
+      margin: var(--space-4) 0;
+    }
+    
+    .status-bar {
+      height: 6px;
+      border-radius: var(--radius-sm);
+      transition: width 0.3s var(--ease-in-out);
+    }
+    
+    .status-bar.pending { background: var(--warning); }
+    .status-bar.approved { background: var(--success); }
+    .status-bar.in-progress { background: var(--info); }
+    .status-bar.rejected { background: var(--danger); }
+    
+    /* 6. 模态框 */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: var(--z-modal);
+      backdrop-filter: blur(4px);
+      padding: var(--space-4);
+    }
+    
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      animation: modal-enter 0.3s var(--ease-out);
+    }
+    
+    @keyframes modal-enter {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: color 0.15s var(--ease-in-out);
+    }
+    
+    .modal-close:hover {
+      color: var(--foreground);
+    }
+    
+    /* 7. 响应式调整 */
+    @media (max-width: 768px) {
+      .header {
+        padding: var(--space-4) var(--space-3);
+      }
+      
+      .header h1 {
+        font-size: 1.25rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+      }
+      
+      .stat-content {
+        gap: var(--space-4);
+      }
+      
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+      }
+      
+      .stat-value {
+        font-size: 2rem;
+      }
+      
+      .documents-header {
+        flex-direction: column;
+        gap: var(--space-4);
+        align-items: flex-start;
+      }
+      
+      .documents-table {
+        font-size: 0.875rem;
+      }
+      
+      .documents-table th,
+      .documents-table td {
+        padding: var(--space-3);
+      }
+    }
+    
+    /* 8. 加载状态 */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: var(--z-modal);
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* 9. 暗色模式优化 */
+    @media (prefers-color-scheme: dark) {
+      .stat-card:hover {
+        border-color: var(--primary);
+      }
+      
+      .documents-table tr:hover td {
+        background: oklch(0.25 0 0);
+      }
+      
+      .loading-overlay {
+        background: rgba(0, 0, 0, 0.8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-rocket logo-icon"></i>
+          <div>
+            <h1>CEO审批Dashboard</h1>
+            <p class="document-meta" style="font-size: 0.875rem; opacity: 0.8;">螺旋叙事号 团队管理系统</p>
+          </div>
+        </div>
+        
+        <div class="action-buttons">
+          <button class="btn btn-secondary" @click="refreshData">
+            <i class="fas fa-sync-alt btn-icon"></i>
+            <span v-if="!loading">刷新</span>
+            <span v-else>刷新中...</span>
+          </button>
+          <button class="btn btn-primary" @click="showNewDocumentModal = true">
+            <i class="fas fa-plus btn-icon"></i>
+            新文档
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container">
+      <!-- 统计卡片 -->
+      <section class="stats-grid">
+        <div class="stat-card pending">
+          <div class="stat-content">
+            <div class="stat-icon pending">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.pending || 0 }}</div>
+              <div class="stat-label">待审批</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card approved">
+          <div class="stat-content">
+            <div class="stat-icon approved">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.approved || 0 }}</div>
+              <div class="stat-label">已通过</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card in-progress">
+          <div class="stat-content">
+            <div class="stat-icon in-progress">
+              <i class="fas fa-sync-alt"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.in_progress || 0 }}</div>
+              <div class="stat-label">进行中</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card rejected">
+          <div class="stat-content">
+            <div class="stat-icon rejected">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.rejected || 0 }}</div>
+              <div class="stat-label">已驳回</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 状态摘要条 -->
+      <section class="status-summary">
+        <div class="status-bar pending" :style="{ width: calculatePercentage('pending') + '%' }"></div>
+        <div class="status-bar approved" :style="{ width: calculatePercentage('approved') + '%' }"></div>
+        <div class="status-bar in-progress" :style="{ width: calculatePercentage('in_progress') + '%' }"></div>
+        <div class="status-bar rejected" :style="{ width: calculatePercentage('rejected') + '%' }"></div>
+      </section>
+
+      <!-- 文档表格 -->
+      <section class="documents-section">
+        <div class="documents-header">
+          <h2>文档列表</h2>
+          <div class="filters">
+            <button 
+              class="filter-btn" 
+              :class="{ active: activeFilter === 'all' }"
+              @click="setFilter('all')"
+            >
+              全部
+            </button>
+            <button 
+              class="filter-btn" 
+              :class="{ active: activeFilter === 'pending' }"
+              @click="setFilter('pending')"
+            >
+              待审批
+            </button>
+            <button 
+              class="filter-btn" 
+              :class="{ active: activeFilter === 'approved' }"
+              @click="setFilter('approved')"
+            >
+              已通过
+            </button>
+            <button 
+              class="filter-btn" 
+              :class="{ active: activeFilter === 'rejected' }"
+              @click="setFilter('rejected')"
+            >
+              已驳回
+            </button>
+          </div>
+        </div>
+
+        <div class="documents-table">
+          <table>
+            <thead>
+              <tr>
+                <th>标题</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th>提交人</th>
+                <th>提交时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="doc in filteredDocuments" :key="doc.id">
+                <td>
+                  <div class="document-title">{{ doc.title }}</div>
+                  <div class="document-meta">{{ doc.description }}</div>
+                </td>
+                <td>
+                  <span class="author-badge">
+                    <i :class="getTypeIcon(doc.type)"></i>
+                    {{ getTypeLabel(doc.type) }}
+                  </span>
+                </td>
+                <td>
+                  <span :class="'status-badge status-' + doc.status">
+                    {{ getStatusLabel(doc.status) }}
+                  </span>
+                </td>
+                <td>
+                  <div class="author-badge">
+                    <i :class="getRoleIcon(doc.author_role)"></i>
+                    {{ doc.author_name }}
+                  </div>
+                </td>
+                <td>
+                  <div class="document-meta">{{ formatDate(doc.submit_time) }}</div>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <button 
+                      class="btn btn-secondary btn-sm" 
+                      @click="viewDocument(doc.id)"
+                    >
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button 
+                      class="btn btn-success btn-sm" 
+                      v-if="doc.status === 'pending'"
+                      @click="approveDocument(doc.id)"
+                    >
+                      <i class="fas fa-check"></i>
+                    </button>
+                    <button 
+                      class="btn btn-danger btn-sm" 
+                      v-if="doc.status === 'pending'"
+                      @click="rejectDocument(doc.id)"
+                    >
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr v-if="filteredDocuments.length === 0">
+                <td colspan="6" style="text-align: center; padding: 3rem;">
+                  <i class="fas fa-inbox" style="font-size: 3rem; opacity: 0.3; margin-bottom: 1rem;"></i>
+                  <p style="color: var(--muted-foreground);">暂无文档</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- 模态框 -->
+    <div v-if="showNewDocumentModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">新建文档</h3>
+          <button class="modal-close" @click="showNewDocumentModal = false">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <form @submit.prevent="submitNewDocument">
+          <div style="margin-bottom: var(--space-4);">
+            <label style="display: block; margin-bottom: var(--space-2); font-weight: 500;">标题</label>
+            <input 
+              type="text" 
+              v-model="newDocument.title"
+              placeholder="请输入文档标题"
+              required
+              style="width: 100%; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); color: var(--foreground);"
+            />
+          </div>
+          
+          <div style="margin-bottom: var(--space-4);">
+            <label style="display: block; margin-bottom: var(--space-2); font-weight: 500;">描述</label>
+            <textarea 
+              v-model="newDocument.description"
+              placeholder="请输入文档描述"
+              rows="3"
+              style="width: 100%; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); color: var(--foreground); resize: vertical;"
+            ></textarea>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-bottom: var(--space-6);">
+            <div>
+              <label style="display: block; margin-bottom: var(--space-2); font-weight: 500;">类型</label>
+              <select 
+                v-model="newDocument.type"
+                required
+                style="width: 100%; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); color: var(--foreground);"
+              >
+                <option value="document">文档</option>
+                <option value="plan">计划</option>
+                <option value="spec">规范</option>
+                <option value="prd">产品需求</option>
+                <option value="component">组件</option>
+                <option value="framework">框架</option>
+                <option value="solution">解决方案</option>
+                <option value="report">报告</option>
+              </select>
+            </div>
+            
+            <div>
+              <label style="display: block; margin-bottom: var(--space-2); font-weight: 500;">分类</label>
+              <select 
+                v-model="newDocument.category"
+                required
+                style="width: 100%; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); color: var(--foreground);"
+              >
+                <option value="team_building">团队建设</option>
+                <option value="training">培训</option>
+                <option value="tech_spec">技术规范</option>
+                <option value="tech_doc">技术文档</option>
+                <option value="product">产品</option>
+                <option value="tech">技术</option>
+                <option value="hr">人力资源</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: var(--space-3); justify-content: flex-end;">
+            <button type="button" class="btn btn-secondary" @click="showNewDocumentModal = false">
+              取消
+            </button>
+            <button type="submit" class="btn btn-primary" :disabled="submittingDocument">
+              <span v-if="!submittingDocument">提交审批</span>
+              <span v-else>提交中...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 加载状态 -->
+    <div v-if="loading" class="loading-overlay">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted, watch } = Vue;
+
+    createApp({
+      setup() {
+        // 响应式数据
+        const loading = ref(false);
+        const stats = ref({});
+        const documents = ref([]);
+        const activeFilter = ref('all');
+        const showNewDocumentModal = ref(false);
+        const submittingDocument = ref(false);
+        
+        const newDocument = ref({
+          title: '',
+          description: '',
+          type: 'document',
+          category: 'team_building'
+        });
+
+        // 计算属性
+        const filteredDocuments = computed(() => {
+          if (activeFilter.value === 'all') {
+            return documents.value;
+          }
+          return documents.value.filter(doc => doc.status === activeFilter.value);
+        });
+
+        // 方法
+        const refreshData = async () => {
+          loading.value = true;
+          try {
+            // 获取统计信息
+            const statsResponse = await fetch('/api/stats');
+            stats.value = await statsResponse.json();
+            
+            // 获取文档列表
+            const docsResponse = await fetch('/api/documents');
+            documents.value = await docsResponse.json();
+          } catch (error) {
+            console.error('数据加载失败:', error);
+            alert('数据加载失败，请检查网络连接');
+          } finally {
+            loading.value = false;
+          }
+        };
+
+        const setFilter = (filter) => {
+          activeFilter.value = filter;
+        };
+
+        const calculatePercentage = (status) => {
+          const total = Object.values(stats.value).reduce((sum, val) => sum + (val || 0), 0);
+          if (total === 0) return 0;
+          return ((stats.value[status] || 0) / total * 100).toFixed(1);
+        };
+
+        const getTypeIcon = (type) => {
+          const icons = {
+            document: 'fas fa-file-alt',
+            plan: 'fas fa-calendar-check',
+            spec: 'fas fa-ruler',
+            prd: 'fas fa-lightbulb',
+            component: 'fas fa-cube',
+            framework: 'fas fa-sitemap',
+            solution: 'fas fa-puzzle-piece',
+            report: 'fas fa-chart-bar'
+          };
+          return icons[type] || 'fas fa-file';
+        };
+
+        const getTypeLabel = (type) => {
+          const labels = {
+            document: '文档',
+            plan: '计划',
+            spec: '规范',
+            prd: '产品需求',
+            component: '组件',
+            framework: '框架',
+            solution: '解决方案',
+            report: '报告'
+          };
+          return labels[type] || '文档';
+        };
+
+        const getStatusLabel = (status) => {
+          const labels = {
+            draft: '草稿',
+            pending: '待审批',
+            in_progress: '进行中',
+            approved: '已通过',
+            rejected: '已驳回',
+            archived: '已归档'
+          };
+          return labels[status] || status;
+        };
+
+        const getRoleIcon = (role) => {
+          const icons = {
+            captain: 'fas fa-crown',
+            hr: 'fas fa-users',
+            engineer: 'fas fa-code',
+            instructor: 'fas fa-graduation-cap',
+            product_manager: 'fas fa-tasks',
+            agent: 'fas fa-robot'
+          };
+          return icons[role] || 'fas fa-user';
+        };
+
+        const formatDate = (dateString) => {
+          if (!dateString) return '';
+          const date = new Date(dateString);
+          return date.toLocaleDateString('zh-CN', {
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        };
+
+        const viewDocument = (id) => {
+          alert(`查看文档 ${id}（功能待完善）`);
+        };
+
+        const approveDocument = async (id) => {
+          if (!confirm('确定通过此文档吗？')) return;
+          
+          try {
+            const response = await fetch(`/api/documents/${id}/approve`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'approve',
+                comment: '审批通过',
+                userId: 1 // 假设船长ID为1
+              })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+              alert('文档已通过');
+              refreshData();
+            } else {
+              alert('操作失败: ' + result.message);
+            }
+          } catch (error) {
+            console.error('审批失败:', error);
+            alert('审批失败，请检查网络连接');
+          }
+        };
+
+        const rejectDocument = async (id) => {
+          const comment = prompt('请输入驳回原因:', '需要修改');
+          if (!comment) return;
+          
+          try {
+            const response = await fetch(`/api/documents/${id}/approve`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'reject',
+                comment: comment,
+                userId: 1
+              })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+              alert('文档已驳回');
+              refreshData();
+            } else {
+              alert('操作失败: ' + result.message);
+            }
+          } catch (error) {
+            console.error('驳回失败:', error);
+            alert('驳回失败，请检查网络连接');
+          }
+        };
+
+        const submitNewDocument = async () => {
+          submittingDocument.value = true;
+          
+          try {
+            const response = await fetch('/api/documents', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...newDocument.value,
+                authorId: 4 // 假设墨子ID为4
+              })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+              alert('文档已提交审批');
+              showNewDocumentModal.value = false;
+              refreshData();
+              // 重置表单
+              newDocument.value = {
+                title: '',
+                description: '',
+                type: 'document',
+                category: 'team_building'
+              };
+            } else {
+              alert('提交失败: ' + result.message);
+            }
+          } catch (error) {
+            console.error('提交失败:', error);
+            alert('提交失败，请检查网络连接');
+          } finally {
+            submittingDocument.value = false;
+          }
+        };
+
+        // 生命周期
+        onMounted(() => {
+          refreshData();
+        });
+
+        return {
+          loading,
+          stats,
+          documents,
+          activeFilter,
+          showNewDocumentModal,
+          submittingDocument,
+          newDocument,
+          filteredDocuments,
+          refreshData,
+          setFilter,
+          calculatePercentage,
+          getTypeIcon,
+          getTypeLabel,
+          getStatusLabel,
+          getRoleIcon,
+          formatDate,
+          viewDocument,
+          approveDocument,
+          rejectDocument,
+          submitNewDocument
+        };
+      }
+    }).mount('#app');
+  </script>
+
+  <style>
+    [v-cloak] { display: none; }
+  </style>
+</body>
+</html>

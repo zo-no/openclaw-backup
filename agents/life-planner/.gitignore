@@ -1,0 +1,22 @@
+# Exclude volatile/personal data at agent level
+
+# Agent-level memory and logs (if any)
+memory/
+memory/**/*
+*.log
+
+# Workspace diaries and temp
+workspace/diary/
+workspace/diary-insights/
+workspace/temp/
+
+# Workspace runtime memory and logs
+workspace/memory/
+workspace/memory/**/*
+workspace/memory/*.log
+
+# Workspace local states
+workspace/data/user-state.json
+workspace/data/wake-up-state.json
+
+.DS_Store

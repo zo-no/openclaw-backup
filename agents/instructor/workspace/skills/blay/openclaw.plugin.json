@@ -1,0 +1,21 @@
+{
+  "id": "blay-openclaw-plugin",
+  "name": "Blay",
+  "description": "Integrate with Blay project management — read/write tasks, projects, comments, and receive real-time webhook events.",
+  "version": "0.1.16",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "apiKey": { "type": "string", "description": "Blay API key (blay_...)" },
+      "apiUrl": { "type": "string", "description": "Blay API base URL" },
+      "webhookSecret": { "type": "string", "description": "HMAC secret for webhook verification" }
+    },
+    "required": []
+  },
+  "uiHints": {
+    "apiKey": { "label": "API Key", "sensitive": true, "placeholder": "blay_..." },
+    "apiUrl": { "label": "API URL", "placeholder": "https://api.blay.io" },
+    "webhookSecret": { "label": "Webhook Secret", "sensitive": true }
+  },
+  "skills": ["./skills"]
+}

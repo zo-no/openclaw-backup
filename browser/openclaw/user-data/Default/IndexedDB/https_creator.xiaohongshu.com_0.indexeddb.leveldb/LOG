@@ -1,0 +1,15 @@
+2026/03/07-20:01:19.481 702b8df Reusing MANIFEST /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_creator.xiaohongshu.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/07-20:01:19.482 702b8df Recovering log #12
+2026/03/07-20:01:19.486 702b8df Reusing old log /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_creator.xiaohongshu.com_0.indexeddb.leveldb/000012.log 
+2026/03/07-20:04:06.952 702b8df Level-0 table #17: started
+2026/03/07-20:04:06.958 702b8df Level-0 table #17: 970027 bytes OK
+2026/03/07-20:04:06.961 702b8df Delete type=0 #12
+2026/03/07-20:04:06.963 702b8df Manual compaction at level-0 from (begin) .. (end); will stop at (end)
+2026/03/07-20:04:06.964 702b8df Manual compaction at level-1 from (begin) .. (end); will stop at '\x00\x01\x02\x1f\x01\x18\x006\x009\x000\x003\x000\x009\x003\x00d\x000\x000\x000\x000\x000\x000\x000\x000\x003\x002\x000\x002\x007\x00c\x005\x00d\x00\x01$\x00a\x00d\x006\x00c\x004\x00f\x007\x004\x00-\x004\x006\x004\x00b\x00-\x004\x007\x004\x004\x00-\x008\x008\x001\x000\x00-\x005\x00e\x004\x009\x006\x00f\x001\x005\x00b\x009\x005\x001' @ 22127 : 1
+2026/03/07-20:04:06.964 702b8df Compacting 1@1 + 1@2 files
+2026/03/07-20:04:06.966 702b8df Generated table #18@1: 87 keys, 42968 bytes
+2026/03/07-20:04:06.966 702b8df Compacted 1@1 + 1@2 files => 42968 bytes
+2026/03/07-20:04:06.967 702b8df compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/03/07-20:04:06.967 702b8df Delete type=2 #14
+2026/03/07-20:04:06.967 702b8df Delete type=2 #17
+2026/03/07-20:04:06.970 702b8df Manual compaction at level-1 from '\x00\x01\x02\x1f\x01\x18\x006\x009\x000\x003\x000\x009\x003\x00d\x000\x000\x000\x000\x000\x000\x000\x000\x003\x002\x000\x002\x007\x00c\x005\x00d\x00\x01$\x00a\x00d\x006\x00c\x004\x00f\x007\x004\x00-\x004\x006\x004\x00b\x00-\x004\x007\x004\x004\x00-\x008\x008\x001\x000\x00-\x005\x00e\x004\x009\x006\x00f\x001\x005\x00b\x009\x005\x001' @ 22127 : 1 .. (end); will stop at (end)

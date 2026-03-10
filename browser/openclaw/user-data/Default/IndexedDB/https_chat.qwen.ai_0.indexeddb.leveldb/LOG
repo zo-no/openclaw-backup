@@ -1,0 +1,6 @@
+2026/03/08-15:44:22.840 702b8dd Creating DB /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_chat.qwen.ai_0.indexeddb.leveldb since it was missing.
+2026/03/08-15:44:22.842 702b8dd Reusing MANIFEST /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_chat.qwen.ai_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/08-15:44:36.067 702b8df Level-0 table #5: started
+2026/03/08-15:44:36.069 702b8df Level-0 table #5: 854 bytes OK
+2026/03/08-15:44:36.072 702b8df Delete type=0 #3
+2026/03/08-15:44:36.072 702b8df Manual compaction at level-0 from (begin) .. (end); will stop at (end)

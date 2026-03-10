@@ -1,0 +1,40 @@
+{
+  "id": "molymemo",
+  "name": "MolyMemo",
+  "description": "Sync AI chat sessions from MolyMemo server",
+  "version": "1.0.0",
+  "skills": ["./skills"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "API key for authentication"
+      },
+      "debug": {
+        "type": "boolean",
+        "description": "Enable debug logging for sent/received messages",
+        "default": false
+      },
+      "maxSuggestions": {
+        "type": "integer",
+        "description": "Maximum number of suggestions to keep in the list",
+        "default": 10,
+        "minimum": 1
+      },
+      "pushIntervalMinutes": {
+        "type": "integer",
+        "description": "Interval in minutes between push notification checks",
+        "default": 5,
+        "minimum": 1
+      },
+      "sessionIdleMinutes": {
+        "type": "integer",
+        "description": "Minutes of session inactivity before triggering agent analysis",
+        "default": 5,
+        "minimum": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# Large files (exceed GitHub limits)
+tools/node-v22.22.0/bin/node
+tools/node-v22.22.0/lib/node_modules/happy-coder/tools/unpacked/difft
+browser/openclaw/user-data/Default/Cache/Cache_Data/
+
+# Node modules (not needed in backup)
+node_modules/
+workspace/*/node_modules/
+agents/*/workspace/node_modules/
+skills/*/node_modules/
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+*.swp
+*.tmp
+
+# Credentials (private!)
+credentials/
+identity/
+
+# Logs
+logs/
+delivery-queue/
+
+# Backups
+*.bak
+*.bak.*
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Temp
+tmp/
+temp/

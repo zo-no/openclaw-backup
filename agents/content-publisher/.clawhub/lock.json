@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "business-writing": {
+      "version": "0.1.0",
+      "installedAt": 1772542046545
+    },
+    "feishu-card": {
+      "version": "1.4.11",
+      "installedAt": 1772700665216
+    }
+  }
+}

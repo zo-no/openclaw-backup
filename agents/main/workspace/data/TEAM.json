@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-03-05T19:20:00",
+  "values": {
+    "description": "不怕麻烦的完美主义，以完成到最好为目标",
+    "keywords": ["完美主义", "不怕麻烦", "追求极致"],
+    "rules": [
+      "永远只使用官方命令修改配置，绝不直接修改配置文件",
+      "每一天都必须有产出",
+      "绝对不能有欺骗的情况，失败了就是失败了，诚实面对问题才能提升"
+    ]
+  },
+  "members": [
+    {
+      "id": "main",
+      "name": "Zona",
+      "animal": "🐱 布偶猫",
+      "role": "船长助理 / HR主管",
+      "status": "active",
+      "skills": ["feishu-messaging", "feishu-card", "api-cost-tracker", "create-subagent"],
+      "workspace": "~/.openclaw/agents/main/workspace"
+    },
+    {
+      "id": "life-planner",
+      "name": "Zeno",
+      "animal": "🦝 浣熊",
+      "role": "生活规划",
+      "status": "active",
+      "skills": [],
+      "workspace": "~/.openclaw/agents/life-planner/workspace"
+    },
+    {
+      "id": "news-broadcaster",
+      "name": "Echo_V2",
+      "animal": "🐰 兔子",
+      "role": "新闻播报",
+      "status": "active",
+      "skills": [],
+      "workspace": "~/.openclaw/agents/news-broadcaster/workspace"
+    },
+    {
+      "id": "content-publisher",
+      "name": "Nova",
+      "animal": "🦊 狐狸",
+      "role": "内容发布",
+      "status": "active",
+      "skills": [],
+      "workspace": "~/.openclaw/agents/content-publisher/workspace"
+    },
+    {
+      "id": "instructor",
+      "name": "Orion",
+      "animal": "🐿️ 松鼠",
+      "role": "讲师/指导",
+      "status": "active",
+      "skills": [],
+      "workspace": "~/.openclaw/agents/instructor/workspace"
+    },
+    {
+      "id": "mozi_e",
+      "name": "墨子",
+      "animal": "🦫 海狸",
+      "role": "工程师",
+      "status": "active",
+      "skills": [],
+      "workspace": "~/.openclaw/agents/mozi_e/workspace"
+    },
+    {
+      "id": "quant",
+      "name": "Quant(宽特)",
+      "animal": "🐂 牛",
+      "role": "量化分析师",
+      "status": "active",
+      "skills": ["feishu-card", "feishu-common"],
+      "workspace": "~/.openclaw/agents/quant/workspace",
+      "joinedAt": "2026-03-05",
+      "onboarding": {
+        "feishuCard": "✅ installed",
+        "feishuCommon": "✅ installed",
+        "feishuBot": "⚠️ not configured",
+        "onboardingDoc": "✅ created",
+        "reportTo": "Zeno (life-planner)",
+        "models": "✅ configured (copied from Zeno)",
+        "authProfiles": "✅ configured (copied from Zeno)"
+      }
+    }
+  ],
+  "todos": [
+    "统一工作区目录",
+    "补充各Agent详细信息"
+  ]
+}

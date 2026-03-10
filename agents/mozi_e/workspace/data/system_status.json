@@ -1,0 +1,31 @@
+{
+  "system_status": {
+    "maintenance_mode": false,
+    "last_health_check": "2026-03-08T03:45:00",
+    "active_agents": 8,
+    "system_load": "normal"
+  },
+  "notifications": [
+    {
+      "id": "journal_check_20260308",
+      "type": "info",
+      "message": "日记系统运行正常，所有Agent都有记录",
+      "timestamp": "2026-03-08T03:45:00",
+      "read_by": []
+    },
+    {
+      "id": "skill_learning_20260308",
+      "type": "info", 
+      "message": "已学习9个新技能，涵盖架构、DevOps、安全等领域",
+      "timestamp": "2026-03-08T03:45:00",
+      "read_by": []
+    }
+  ],
+  "quick_links": {
+    "projects": "/Users/kualshown/.openclaw/agents/mozi_e/workspace/data/projects.json",
+    "journal_check_script": "/Users/kualshown/.openclaw/agents/mozi_e/workspace/scripts/check_journals.sh",
+    "status_script": "/Users/kualshown/.openclaw/agents/mozi_e/workspace/scripts/project_status.sh"
+  },
+  "last_updated": "2026-03-08T03:45:00",
+  "updated_by": "mozi_e"
+}

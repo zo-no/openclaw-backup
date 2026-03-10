@@ -1,0 +1,6 @@
+2026/03/08-15:08:23.254 702b8dd Creating DB /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_bailian.console.aliyun.com_0.indexeddb.leveldb since it was missing.
+2026/03/08-15:08:23.256 702b8dd Reusing MANIFEST /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_bailian.console.aliyun.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/08-19:20:08.034 702b8df Level-0 table #5: started
+2026/03/08-19:20:08.039 702b8df Level-0 table #5: 6942 bytes OK
+2026/03/08-19:20:08.044 702b8df Delete type=0 #3
+2026/03/08-19:20:08.045 702b8df Manual compaction at level-0 from (begin) .. (end); will stop at (end)

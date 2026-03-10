@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "xiaohongshu": {
+      "url": "http://localhost:18060/mcp"
+    },
+    "minimax": {
+      "command": "uvx",
+      "args": ["minimax-coding-plan-mcp", "-y"],
+      "env": {
+        "MINIMAX_API_KEY": "sk-sp-1b9b06007dd84658857a89481ece1e3a",
+        "MINIMAX_API_HOST": "https://api.minimaxi.com"
+      }
+    }
+  }
+}

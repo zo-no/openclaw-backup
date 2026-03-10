@@ -1,0 +1,91 @@
+{
+  "workspace": "instructor",
+  "agent": "Orion",
+  "description": "教官 (Instructor/Trainer) - 负责让整个 Agent 团队变得更强大",
+  "last_updated": "2026-03-08T03:17:00+08:00",
+  "directory_structure": {
+    "docs": {
+      "path": "docs/",
+      "description": "核心文档",
+      "file_count": 66,
+      "file_types": [".md"],
+      "key_files": [
+        "AGENT_TRAINING.md",
+        "agent-evaluation-system.md",
+        "training-workflow.md",
+        "security-report-2026-03-03.md",
+        "agent-evaluation-v3-report.md"
+      ]
+    },
+    "skills": {
+      "path": "skills/",
+      "description": "自定义技能",
+      "file_count": 133,
+      "file_types": [".md"],
+      "note": "技能目录，包含各种技能定义"
+    },
+    "memory": {
+      "path": "memory/",
+      "description": "记忆系统",
+      "file_count": 23,
+      "file_types": [".md"],
+      "key_files": [
+        "2026-03-07.md",
+        "2026-03-08.md",
+        "agent-growth-report-2026-03-05.md"
+      ]
+    },
+    "data": {
+      "path": "data/",
+      "description": "结构化数据",
+      "file_count": 6,
+      "file_types": [".json", ".txt", ".csv"],
+      "key_files": [
+        "package.json",
+        "package-lock.json",
+        "skill-distribution-log.csv"
+      ]
+    },
+    "scripts": {
+      "path": "scripts/",
+      "description": "脚本",
+      "file_count": 9,
+      "file_types": [".sh", ".py"],
+      "key_files": [
+        "agent-skill-updater.sh",
+        "generate-security-report.sh",
+        "distribute-skills.sh",
+        "skill_training_20260304.py"
+      ]
+    },
+    "tasks": {
+      "path": "tasks/",
+      "description": "任务",
+      "file_count": 0,
+      "file_types": [],
+      "note": "待处理任务目录"
+    },
+    "temp": {
+      "path": "temp/",
+      "description": "临时文件",
+      "file_count": 0,
+      "file_types": [],
+      "note": "临时文件存储"
+    }
+  },
+  "core_files": {
+    "AGENTS.md": "工作区主文档 - 定义工作区规则和流程",
+    "SOUL.md": "灵魂文件 - 定义 Agent 的核心职责和性格",
+    "IDENTITY.md": "身份文件 - 定义 Agent 的身份信息",
+    "USER.md": "用户文件 - 记录用户信息",
+    "TOOLS.md": "工具文件 - 本地工具配置",
+    "MEMORY.md": "长期记忆 - 重要记忆和决策记录",
+    "HEARTBEAT.md": "心跳文件 - 定期检查任务",
+    "BOOTSTRAP.md": "引导文件 - 首次运行指南"
+  },
+  "stats": {
+    "total_files_moved": 81,
+    "total_directories": 7,
+    "organization_date": "2026-03-08"
+  }
+}

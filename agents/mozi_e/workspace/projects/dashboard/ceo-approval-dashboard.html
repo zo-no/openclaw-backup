@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEO审批Dashboard - 螺旋叙事号</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-light: #4285f4;
+      --success: #34a853;
+      --warning: #fbbc04;
+      --danger: #ea4335;
+      --purple: #9334e6;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #202124;
+      --text-secondary: #5f6368;
+      --border: #dadce0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a73e8 0%, #9334e6 100%);
+      color: white;
+      padding: 24px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header .subtitle {
+      opacity: 0.9;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-card .label {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .value {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .stat-card.pending .value { color: var(--warning); }
+    .stat-card.approved .value { color: var(--success); }
+    .stat-card.in-progress .value { color: var(--primary); }
+    .stat-card.rejected .value { color: var(--danger); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--card-bg);
+      padding: 8px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab {
+      padding: 12px 24px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      background: var(--bg);
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .tab .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-left: 8px;
+      background: rgba(0,0,0,0.1);
+    }
+
+    .tab.active .badge {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header h3 {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .doc-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .doc-item:hover {
+      border-color: var(--primary);
+      background: #f8f9ff;
+    }
+
+    .doc-item.active {
+      border-color: var(--primary);
+      background: #e8f0fe;
+    }
+
+    .doc-item .doc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .doc-item .doc-title {
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .doc-item .doc-type {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text-secondary);
+    }
+
+    .doc-item .doc-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .doc-item .doc-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .status-tag.pending { background: #fef7e0; color: #b06000; }
+    .status-tag.approved { background: #e6f4ea; color: #137333; }
+    .status-tag.in-progress { background: #e8f0fe; color: #1967d2; }
+    .status-tag.rejected { background: #fce8e6; color: #c5221f; }
+
+    .timeline-section {
+      margin-top: 24px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .timeline-item.completed::before {
+      background: var(--success);
+      box-shadow: 0 0 0 2px var(--success);
+    }
+
+    .timeline-item .time {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-item .title {
+      font-weight: 500;
+      margin: 4px 0;
+    }
+
+    .timeline-item .desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* 审批面板 */
+    .approval-panel {
+      position: fixed;
+      right: -420px;
+      top: 0;
+      width: 420px;
+      height: 100vh;
+      background: var(--card-bg);
+      box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+      z-index: 200;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .approval-panel.open {
+      right: 0;
+    }
+
+    .approval-panel .panel-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .approval-panel .panel-header h3 {
+      font-size: 18px;
+    }
+
+    .approval-panel .close-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: var(--bg);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .approval-panel .panel-body {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .approval-panel .detail-row {
+      margin-bottom: 16px;
+    }
+
+    .approval-panel .detail-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .approval-panel .detail-value {
+      font-size: 14px;
+    }
+
+    .approval-panel .feedback-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .approval-panel textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 100px;
+      font-family: inherit;
+    }
+
+    .approval-panel textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .approval-panel .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .approval-panel .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .approval-panel .btn-approve {
+      background: var(--success);
+      color: white;
+    }
+
+    .approval-panel .btn-approve:hover {
+      background: #2d8f47;
+    }
+
+    .approval-panel .btn-reject {
+      background: var(--danger);
+      color: white;
+    }
+
+    .approval-panel .btn-reject:hover {
+      background: #d33426;
+    }
+
+    /* 历史记录 */
+    .history-section {
+      margin-top: 24px;
+    }
+
+    .history-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-item .history-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .history-item .history-action {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .history-item .history-time {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .history-item .history-comment {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* 遮罩层 */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 150;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>🚀 船长审批中心</h1>
+      <div class="subtitle">螺旋叙事号团队成果审批Dashboard</div>
+    </header>
+
+    <div class="container">
+      <!-- 统计卡片 -->
+      <div class="stats-row">
+        <div class="stat-card pending">
+          <div class="label">待审批</div>
+          <div class="value">{{ pendingCount }}</div>
+        </div>
+        <div class="stat-card approved">
+          <div class="label">已通过</div>
+          <div class="value">{{ approvedCount }}</div>
+        </div>
+        <div class="stat-card in-progress">
+          <div class="label">进行中</div>
+          <div class="value">{{ inProgressCount }}</div>
+        </div>
+        <div class="stat-card rejected">
+          <div class="label">已驳回</div>
+          <div class="value">{{ rejectedCount }}</div>
+        </div>
+      </div>
+
+      <!-- 标签页 -->
+      <div class="tabs">
+        <button 
+          class="tab" 
+          :class="{ active: activeTab === 'pending' }"
+          @click="activeTab = 'pending'"
+        >
+          待审批
+          <span class="badge" v-if="pendingCount > 0">{{ pendingCount }}</span>
+        </button>
+        <button 
+          class="tab" 
+          :class="{ active: activeTab === 'approved' }"
+          @click="activeTab = 'approved'"
+        >
+          已通过
+          <span class="badge">{{ approvedCount }}</span>
+        </button>
+        <button 
+          class="tab" 
+          :class="{ active: activeTab === 'in-progress' }"
+          @click="activeTab = 'in-progress'"
+        >
+          进行中
+          <span class="badge">{{ inProgressCount }}</span>
+        </button>
+        <button 
+          class="tab" 
+          :class="{ active: activeTab === 'timeline' }"
+          @click="activeTab = 'timeline'"
+        >
+          里程碑
+        </button>
+      </div>
+
+      <!-- 内容区 -->
+      <div class="content-grid" v-if="activeTab !== 'timeline'">
+        <!-- 文档列表 -->
+        <div class="card">
+          <div class="card-header">
+            <h3>{{ tabTitle }}</h3>
+            <span style="color: var(--text-secondary); font-size: 13px;">
+              {{ filteredDocs.length }} 项
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="doc-list" v-if="filteredDocs.length > 0">
+              <div 
+                class="doc-item" 
+                v-for="doc in filteredDocs" 
+                :key="doc.id"
+                :class="{ active: selectedDoc?.id === doc.id }"
+                @click="selectDoc(doc)"
+              >
+                <div class="doc-header">
+                  <span class="doc-title">{{ doc.title }}</span>
+                  <span class="doc-type">{{ doc.type }}</span>
+                </div>
+                <div class="doc-meta">
+                  <span>📋 {{ doc.category }}</span>
+                  <span>👤 {{ doc.author }}</span>
+                  <span>📅 {{ doc.updateTime }}</span>
+                </div>
+                <div class="doc-desc">{{ doc.description }}</div>
+              </div>
+            </div>
+            <div class="empty-state" v-else>
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+              </svg>
+              <p>暂无内容</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：选中文档详情 + 历史 -->
+        <div>
+          <div class="card" v-if="selectedDoc">
+            <div class="card-header">
+              <h3>文档详情</h3>
+            </div>
+            <div class="card-body">
+              <div class="detail-row">
+                <div class="detail-label">标题</div>
+                <div class="detail-value" style="font-weight: 500;">{{ selectedDoc.title }}</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">类型</div>
+                <div class="detail-value">{{ selectedDoc.type }}</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">分类</div>
+                <div class="detail-value">{{ selectedDoc.category }}</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">负责人</div>
+                <div class="detail-value">{{ selectedDoc.author }}</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">提交时间</div>
+                <div class="detail-value">{{ selectedDoc.submitTime }}</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">描述</div>
+                <div class="detail-value">{{ selectedDoc.description }}</div>
+              </div>
+
+              <!-- 待审批时才显示审批按钮 -->
+              <div v-if="selectedDoc.status === 'pending'" style="margin-top: 20px;">
+                <button class="btn btn-approve" style="width: 100%;" @click="openApprovalPanel('approve')">
+                  ✅ 审批此文档
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 历史记录 -->
+          <div class="card" style="margin-top: 16px;" v-if="selectedDoc && selectedDoc.history.length > 0">
+            <div class="card-header">
+              <h3>审批历史</h3>
+            </div>
+            <div class="card-body">
+              <div class="history-section">
+                <div class="history-item" v-for="(item, idx) in selectedDoc.history" :key="idx">
+                  <div class="history-header">
+                    <span class="history-action">
+                      <span v-if="item.action === 'approve'">✅ 审批通过</span>
+                      <span v-else-if="item.action === 'reject'">❌ 驳回</span>
+                      <span v-else>📝 {{ item.action }}</span>
+                    </span>
+                    <span class="history-time">{{ item.time }}</span>
+                  </div>
+                  <div class="history-comment" v-if="item.comment">{{ item.comment }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 16px;" v-else-if="selectedDoc">
+            <div class="card-body">
+              <div class="empty-state" style="padding: 20px;">
+                <p>暂无审批历史</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 里程碑时间线 -->
+      <div class="card" v-if="activeTab === 'timeline'">
+        <div class="card-header">
+          <h3>团队建设里程碑</h3>
+        </div>
+        <div class="card-body">
+          <div class="timeline">
+            <div 
+              class="timeline-item" 
+              v-for="(item, idx) in milestones" 
+              :key="idx"
+              :class="{ completed: item.completed }"
+            >
+              <div class="time">{{ item.date }}</div>
+              <div class="title">{{ item.title }}</div>
+              <div class="desc">{{ item.desc }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 审批面板 -->
+    <div class="overlay" :class="{ show: approvalPanelOpen }" @click="closeApprovalPanel"></div>
+    <div class="approval-panel" :class="{ open: approvalPanelOpen }">
+      <div class="panel-header">
+        <h3>{{ approvalType === 'approve' ? '✅ 审批通过' : '❌ 驳回申请' }}</h3>
+        <button class="close-btn" @click="closeApprovalPanel">✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="detail-row">
+          <div class="detail-label">文档</div>
+          <div class="detail-value" style="font-weight: 500;">{{ selectedDoc?.title }}</div>
+        </div>
+
+        <div class="feedback-section">
+          <div class="detail-label">审批意见（可选）</div>
+          <textarea 
+            v-model="approvalComment" 
+            placeholder="请输入审批意见或修改建议..."
+          ></textarea>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-approve" @click="submitApproval('approve')">
+            ✅ 通过
+          </button>
+          <button class="btn btn-reject" @click="submitApproval('reject')">
+            ❌ 驳回
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed } = Vue;
+
+    createApp({
+      setup() {
+        const activeTab = ref('pending');
+        const selectedDoc = ref(null);
+        const approvalPanelOpen = ref(false);
+        const approvalType = ref('approve');
+        const approvalComment = ref('');
+
+        // 占位数据
+        const docs = ref([
+          {
+            id: 1,
+            title: '团队价值观手册 v1.0',
+            type: '文档',
+            category: '团队建设',
+            author: 'Zona',
+            submitTime: '2026-03-07 14:30',
+            updateTime: '2小时前',
+            description: '定义了螺旋叙事号团队的核心理念、价值观和行为准则，包括"共同进步"、"探索未知"等理念',
+            status: 'pending',
+            history: []
+          },
+          {
+            id: 2,
+            title: 'Agent技能培训计划',
+            type: '计划',
+            category: '培训',
+            author: 'Orion',
+            submitTime: '2026-03-07 10:15',
+            updateTime: '昨天',
+            description: '针对新加入Agent的技能培训方案，包含技术栈学习、实战项目、考核标准等内容',
+            status: 'pending',
+            history: []
+          },
+          {
+            id: 3,
+            title: '代码审查规范',
+            type: '规范',
+            category: '技术规范',
+            author: '墨子',
+            submitTime: '2026-03-06 16:45',
+            updateTime: '昨天',
+            description: '团队代码审查的流程规范，包括审查清单、评分标准、反馈机制',
+            status: 'pending',
+            history: []
+          },
+          {
+            id: 4,
+            title: 'API接口设计文档',
+            type: '文档',
+            category: '技术文档',
+            author: 'Zeno',
+            submitTime: '2026-03-05 11:20',
+            updateTime: '3天前',
+            description: '系统API接口设计文档，包含RESTful规范、认证机制、错误码定义',
+            status: 'approved',
+            history: [
+              { action: 'approve', time: '2026-03-06 09:00', comment: '设计规范，结构清晰，通过' },
+              { action: 'submit', time: '2026-03-05 11:20', comment: '提交审批' }
+            ]
+          },
+          {
+            id: 5,
+            title: '用户反馈系统PRD',
+            type: 'PRD',
+            category: '产品',
+            author: 'Echo',
+            submitTime: '2026-03-04 15:30',
+            updateTime: '5天前',
+            description: '用户反馈收集与分析系统的产品需求文档，包含功能列表、流程图、原型说明',
+            status: 'approved',
+            history: [
+              { action: 'approve', time: '2026-03-05 10:30', comment: '需求清晰，可以开始开发' },
+              { action: 'reject', time: '2026-03-04 18:00', comment: '请补充竞品分析章节' },
+              { action: 'submit', time: '2026-03-04 15:30', comment: '' }
+            ]
+          },
+          {
+            id: 6,
+            title: '数据可视化组件库',
+            type: '组件库',
+            category: '技术',
+            author: 'Nova',
+            submitTime: '2026-03-07 09:00',
+            updateTime: '今天',
+            description: '基于ECharts封装的Vue3图表组件库，包含折线图、饼图、柱状图等常用图表',
+            status: 'in-progress',
+            history: [
+              { action: 'approve', time: '2026-03-06 14:00', comment: '技术方案可行，开始开发' },
+              { action: 'submit', time: '2026-03-06 14:00', comment: '技术方案审批' }
+            ]
+          },
+          {
+            id: 7,
+            title: '自动化测试框架',
+            type: '框架',
+            category: '技术',
+            author: 'Zeno',
+            submitTime: '2026-03-07 11:00',
+            updateTime: '今天',
+            description: '基于Playwright的端到端自动化测试框架，支持多浏览器、截图对比、报告生成',
+            status: 'in-progress',
+            history: [
+              { action: 'approve', time: '2026-03-07 11:30', comment: '同意立项' },
+              { action: 'submit', time: '2026-03-07 11:00', comment: '立项审批' }
+            ]
+          },
+          {
+            id: 8,
+            title: '招聘流程优化方案',
+            type: '方案',
+            category: 'HR',
+            author: 'Zona',
+            submitTime: '2026-03-03 10:00',
+            updateTime: '5天前',
+            description: '优化团队招聘流程，增加技术笔试、实战考核环节，提高候选人筛选效率',
+            status: 'rejected',
+            history: [
+              { action: 'reject', time: '2026-03-04 16:00', comment: '流程过于复杂，建议简化' },
+              { action: 'submit', time: '2026-03-03 10:00', comment: '' }
+            ]
+          }
+        ]);
+
+        const milestones = ref([
+          { date: '2026-01', title: '🚀 飞船启航', desc: '螺旋叙事号正式成立，核心团队组建完成', completed: true },
+          { date: '2026-02', title: '📋 团队规范', desc: '制定团队规则、沟通机制、协作流程', completed: true },
+          { date: '2026-03', title: '⚙️ 基础设施', desc: '搭建开发环境、CI/CD、监控告警体系', completed: true },
+          { date: '2026-04', title: '🎯 核心功能', desc: '完成核心业务功能开发', completed: false },
+          { date: '2026-05', title: '🧪 测试验收', desc: '全面测试、Bug修复、体验优化', completed: false },
+          { date: '2026-06', title: '🚀 产品上线', desc: '正式发布第一个版本', completed: false }
+        ]);
+
+        const pendingCount = computed(() => docs.value.filter(d => d.status === 'pending').length);
+        const approvedCount = computed(() => docs.value.filter(d => d.status === 'approved').length);
+        const inProgressCount = computed(() => docs.value.filter(d => d.status === 'in-progress').length);
+        const rejectedCount = computed(() => docs.value.filter(d => d.status === 'rejected').length);
+
+        const tabTitle = computed(() => {
+          const titles = {
+            'pending': '待审批列表',
+            'approved': '已通过列表',
+            'in-progress': '进行中列表'
+          };
+          return titles[activeTab.value] || '';
+        });
+
+        const filteredDocs = computed(() => {
+          if (activeTab.value === 'timeline') return [];
+          return docs.value.filter(d => d.status === activeTab.value);
+        });
+
+        const selectDoc = (doc) => {
+          selectedDoc.value = doc;
+        };
+
+        const openApprovalPanel = (type) => {
+          approvalType.value = type;
+          approvalPanelOpen.value = true;
+          approvalComment.value = '';
+        };
+
+        const closeApprovalPanel = () => {
+          approvalPanelOpen.value = false;
+        };
+
+        const submitApproval = (action) => {
+          if (!selectedDoc.value) return;
+
+          const now = new Date().toLocaleString('zh-CN');
+          
+          // 添加历史记录
+          selectedDoc.value.history.unshift({
+            action: action,
+            time: now,
+            comment: approvalComment.value || (action === 'approve' ? '审批通过' : '审批驳回')
+          });
+
+          // 更新状态
+          if (action === 'approve') {
+            selectedDoc.value.status = 'approved';
+          } else {
+            selectedDoc.value.status = 'rejected';
+          }
+
+          closeApprovalPanel();
+          
+          // 刷新选中项
+          selectedDoc.value = { ...selectedDoc.value };
+        };
+
+        return {
+          activeTab,
+          selectedDoc,
+          approvalPanelOpen,
+          approvalType,
+          approvalComment,
+          docs,
+          milestones,
+          pendingCount,
+          approvedCount,
+          inProgressCount,
+          rejectedCount,
+          tabTitle,
+          filteredDocs,
+          selectDoc,
+          openApprovalPanel,
+          closeApprovalPanel,
+          submitApproval
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

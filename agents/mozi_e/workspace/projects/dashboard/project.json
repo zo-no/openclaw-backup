@@ -1,0 +1,34 @@
+{
+  "project": {
+    "name": "CEO审批Dashboard",
+    "description": "螺旋叙事号团队项目审批管理系统",
+    "version": "1.0.0",
+    "status": "active",
+    "maintainer": "mozi_e",
+    "last_updated": "2026-03-08"
+  },
+  "files": {
+    "dashboard": "projects/dashboard/ceo-approval-dashboard.html",
+    "data": "projects/dashboard/data.json",
+    "config": "projects/dashboard/config.json"
+  },
+  "features": {
+    "document_management": true,
+    "approval_workflow": true,
+    "timeline_view": true,
+    "history_tracking": true,
+    "real_time_updates": false
+  },
+  "dependencies": {
+    "vue": "3.x",
+    "fonts": "Google Fonts (Noto Sans SC)"
+  },
+  "agents": {
+    "zona": "HR主管，提交团队建设文档",
+    "orion": "教官，提交培训计划",
+    "mozi": "工程师，提交技术规范",
+    "zeno": "提交技术文档和框架",
+    "echo": "产品经理，提交PRD",
+    "nova": "提交组件库"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "agent": "main (Zona)",
+  "lastUpdated": "2026-03-08",
+  "structure": {
+    "docs/": "核心文档：SOUL.md, IDENTITY.md, USER.md, AGENTS.md 等角色定义",
+    "skills/": "自定义技能：我们自己写的skill",
+    "memory/": "记忆系统：日记、经验沉淀",
+    "data/": "结构化数据：JSON、配置等",
+    "scripts/": "脚本文件：Shell脚本等",
+    "tasks/": "任务文件：任务模板、待办等",
+    "temp/": "临时文件：可清理",
+    "周报/": "周报目录"
+  },
+  "keyFiles": {
+    "SOUL.md": "角色定义 - 我是谁",
+    "IDENTITY.md": "身份信息 - 名字、形象",
+    "USER.md": "用户信息 - 船长资料",
+    "AGENTS.md": "工作区指南",
+    "MEMORY.md": "长期记忆索引",
+    "HEARTBEAT.md": "心跳任务配置",
+    "memory/*.md": "每日日记",
+    "skills/*/SKILL.md": "技能定义"
+  },
+  "tempFiles": [
+    "*.tmp",
+    "check-*.sh",
+    "temp-mozi_e/"
+  ]
+}

@@ -1,0 +1,2 @@
+{"ts":1772813086746,"jobId":"6ee4a600-f7dd-469c-9934-1d60079ce912","action":"finished","status":"skipped","error":"quiet-hours","summary":"heartbeat","deliveryStatus":"not-requested","runAtMs":1772813086739,"durationMs":1,"nextRunAtMs":1772813386739}
+{"ts":1772813386759,"jobId":"6ee4a600-f7dd-469c-9934-1d60079ce912","action":"finished","status":"skipped","error":"quiet-hours","summary":"heartbeat","deliveryStatus":"not-requested","runAtMs":1772813386749,"durationMs":4,"nextRunAtMs":1772813686749}

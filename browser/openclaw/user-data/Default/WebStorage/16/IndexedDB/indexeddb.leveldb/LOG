@@ -1,0 +1,6 @@
+2026/03/08-05:30:46.194 702b8ec Creating DB /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/WebStorage/16/IndexedDB/indexeddb.leveldb since it was missing.
+2026/03/08-05:30:46.196 702b8ec Reusing MANIFEST /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/WebStorage/16/IndexedDB/indexeddb.leveldb/MANIFEST-000001
+2026/03/08-05:35:45.749 702b8df Level-0 table #5: started
+2026/03/08-05:35:45.751 702b8df Level-0 table #5: 41312 bytes OK
+2026/03/08-05:35:45.752 702b8df Delete type=0 #3
+2026/03/08-05:35:45.752 702b8df Manual compaction at level-0 from (begin) .. (end); will stop at (end)

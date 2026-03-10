@@ -1,0 +1,2 @@
+{"ts":1772339520060,"jobId":"928fb47a-1861-4e80-9f0b-648ce03e2fe6","action":"finished","status":"error","error":"cron: job execution timed out","deliveryStatus":"unknown","runAtMs":1772339400008,"durationMs":120025,"nextRunAtMs":1772341200000}
+{"ts":1772341320043,"jobId":"928fb47a-1861-4e80-9f0b-648ce03e2fe6","action":"finished","status":"error","error":"cron: job execution timed out","deliveryStatus":"unknown","runAtMs":1772341200007,"durationMs":120023,"nextRunAtMs":1772343000000}

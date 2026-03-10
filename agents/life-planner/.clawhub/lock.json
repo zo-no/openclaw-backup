@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "mem0": {
+      "version": "1.0.0",
+      "installedAt": 1772542038538
+    },
+    "feishu-card": {
+      "version": "1.4.11",
+      "installedAt": 1772700653564
+    }
+  }
+}

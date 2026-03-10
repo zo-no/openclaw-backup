@@ -1,0 +1,6 @@
+2026/03/08-05:30:42.509 702b8df Creating DB /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_www.worldmonitor.io_0.indexeddb.leveldb since it was missing.
+2026/03/08-05:30:42.510 702b8df Reusing MANIFEST /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_www.worldmonitor.io_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/08-07:03:31.668 702b8df Level-0 table #5: started
+2026/03/08-07:03:31.674 702b8df Level-0 table #5: 1093310 bytes OK
+2026/03/08-07:03:31.679 702b8df Delete type=0 #3
+2026/03/08-07:03:31.681 702b8df Manual compaction at level-0 from (begin) .. (end); will stop at (end)

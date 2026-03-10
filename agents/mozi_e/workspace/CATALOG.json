@@ -1,0 +1,46 @@
+{
+  "workspace": "mozi_e",
+  "agent": "墨子 (Mozi)",
+  "description": "工程师海狸，螺旋叙事号船员",
+  "created": "2026-03-08",
+  "last_updated": "2026-03-08",
+  "directories": {
+    "docs": "核心文档和配置文件",
+    "skills": "自定义技能和工具",
+    "memory": "记忆系统和日常记录",
+    "data": "结构化数据和配置",
+    "scripts": "脚本和自动化工具",
+    "tasks": "任务和待办事项",
+    "temp": "临时文件和缓存",
+    "projects": "项目目录"
+  },
+  "files": {
+    "docs": [
+      "AGENTS.md",
+      "BOOTSTRAP.md",
+      "HEARTBEAT.md",
+      "IDENTITY.md",
+      "MOZI_TASKS.md",
+      "ONBOARDING.md",
+      "PROJECT_MAINTENANCE_GUIDE.md",
+      "PROJECTS.md",
+      "SOUL.md",
+      "TASK_NOTIFY.md",
+      "TEAM_RULES_CONFIG.md",
+      "TOOLS.md",
+      "USER.md"
+    ],
+    "skills": [
+      "approval-system"
+    ],
+    "temp": [
+      "ceo-approval-dashboard.html"
+    ]
+  },
+  "metadata": {
+    "ship": "螺旋叙事号",
+    "captain": "kual",
+    "role": "工程师",
+    "responsibilities": "代码审查、技术排查、开发协助"
+  }
+}

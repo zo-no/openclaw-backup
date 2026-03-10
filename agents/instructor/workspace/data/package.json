@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@filiksyos/mcptoskill": "^0.2.6",
+    "@lynqn/openclaw-skill": "^1.0.2",
+    "@modelcontextprotocol/sdk": "^1.27.1"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "blay-openclaw-plugin",
+  "version": "0.1.16",
+  "description": "OpenClaw plugin for Blay — project management tools, real-time events, and agent collaboration.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "skills", "openclaw.plugin.json"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["openclaw", "blay", "plugin", "project-management", "agent"],
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2025.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openclaw": "*",
+    "typescript": "^5.7.0"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  }
+}

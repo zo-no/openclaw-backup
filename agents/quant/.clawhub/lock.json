@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "skills": {
+    "feishu-card": {
+      "version": "1.4.11",
+      "installedAt": 1772708572768
+    },
+    "feishu-common": {
+      "version": "1.0.1",
+      "installedAt": 1772708579739
+    },
+    "memory-setup": {
+      "version": "1.0.0",
+      "installedAt": 1772877701047
+    },
+    "data-analyst": {
+      "version": "1.0.0",
+      "installedAt": 1772877705196
+    }
+  }
+}

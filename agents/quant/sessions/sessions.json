@@ -1,0 +1,29 @@
+{
+  "agent:quant:feishu:direct:kual": {
+    "origin": {
+      "label": "feishu:kual",
+      "provider": "feishu",
+      "surface": "feishu",
+      "chatType": "direct",
+      "from": "feishu:kual",
+      "to": "kual",
+      "accountId": "main"
+    },
+    "sessionId": "17167523-4459-4b0b-b36f-c01a488c57e7",
+    "updatedAt": 1772721647367
+  },
+  "agent:quant:feishu:direct:ou_020c36f14f1c5ac6e3b8dfdcd512f838": {
+    "origin": {
+      "label": "feishu:ou_020c36f14f1c5ac6e3b8dfdcd512f838",
+      "provider": "feishu",
+      "surface": "feishu",
+      "chatType": "direct",
+      "from": "feishu:ou_020c36f14f1c5ac6e3b8dfdcd512f838",
+      "to": "ou_020c36f14f1c5ac6e3b8dfdcd512f838",
+      "accountId": "main"
+    },
+    "sessionId": "c38b863b-e390-4edd-a0d7-a7cfcd345fb9",
+    "updatedAt": 1772721653234,
+    "sessionFile": "/Users/kualshown/.openclaw/agents/quant/sessions/c38b863b-e390-4edd-a0d7-a7cfcd345fb9.jsonl"
+  }
+}

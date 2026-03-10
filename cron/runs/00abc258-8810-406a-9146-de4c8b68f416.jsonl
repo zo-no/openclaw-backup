@@ -1,0 +1,3 @@
+{"ts":1772814075638,"jobId":"00abc258-8810-406a-9146-de4c8b68f416","action":"finished","status":"skipped","error":"quiet-hours","summary":"heartbeat","deliveryStatus":"not-requested","runAtMs":1772814075629,"durationMs":2,"nextRunAtMs":1772814675629}
+{"ts":1772814675654,"jobId":"00abc258-8810-406a-9146-de4c8b68f416","action":"finished","status":"skipped","error":"quiet-hours","summary":"heartbeat","deliveryStatus":"not-requested","runAtMs":1772814675647,"durationMs":2,"nextRunAtMs":1772815275647}
+{"ts":1772815265345,"jobId":"00abc258-8810-406a-9146-de4c8b68f416","action":"finished","status":"skipped","error":"quiet-hours","summary":"heartbeat","deliveryStatus":"not-requested","runAtMs":1772815265337,"durationMs":7,"nextRunAtMs":1772815865337}

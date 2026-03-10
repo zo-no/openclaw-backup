@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "skills": {
+    "youtube-api-skill": {
+      "version": "1.0.3",
+      "installedAt": 1772210057523
+    },
+    "unifuncs-all-in-one": {
+      "version": "1.0.0",
+      "installedAt": 1772210284369
+    },
+    "web-search-free": {
+      "version": "1.0.1",
+      "installedAt": 1772211380548
+    },
+    "tavily-search": {
+      "version": "1.0.0",
+      "installedAt": 1772211474952
+    },
+    "feishu-calendar": {
+      "version": "1.0.0",
+      "installedAt": 1772301477881
+    },
+    "self-reflection": {
+      "version": "1.1.1",
+      "installedAt": 1772303701444
+    },
+    "elite-longterm-memory-local": {
+      "version": "1.1.0",
+      "installedAt": 1772303710842
+    },
+    "news-summary": {
+      "version": "1.0.1",
+      "installedAt": 1772339177735
+    },
+    "morning-manifesto": {
+      "version": "1.0.0",
+      "installedAt": 1772343945640
+    },
+    "cctv-news-fetcher": {
+      "version": "1.0.0",
+      "installedAt": 1772349441631
+    },
+    "rss-aggregator": {
+      "version": "1.0.2",
+      "installedAt": 1772349451842
+    },
+    "daily-ai-news-skill": {
+      "version": "0.1.0",
+      "installedAt": 1772388497927
+    }
+  }
+}

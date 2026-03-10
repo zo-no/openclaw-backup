@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "f59253e2-8057-42f6-a04d-8adeac1cf78b",
+      "agentId": "news-broadcaster",
+      "name": "AI新闻推送",
+      "enabled": true,
+      "createdAtMs": 1772612623043,
+      "updatedAtMs": 1773105491028,
+      "schedule": {
+        "kind": "cron",
+        "expr": "10 8,13,20 * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Echo_V2 执行新闻播报任务：基于素材库生成可发布新闻简报并推送"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_32fd42f126bfa03092157211f5fa5880"
+      },
+      "state": {
+        "nextRunAtMs": 1773119400000,
+        "lastRunAtMs": 1773105244658,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 246370,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 1,
+        "lastDelivered": true,
+        "lastError": "⚠️ ✉️ Message failed"
+      }
+    },
+    {
+      "id": "echo-content-collector-001",
+      "agentId": "news-broadcaster",
+      "name": "echo-content-collector",
+      "description": "每2小时采集热门内容到素材库（07:00-22:00）",
+      "enabled": true,
+      "createdAtMs": 1772900000000,
+      "updatedAtMs": 1773105673190,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7-22/2 * * *",
+        "tz": "Asia/Shanghai",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是 Echo_V2，内容搜集官。每小时采集任务：\n\n1. 搜索当前热门AI/科技/创业话题\n2. 用ddg-web-search搜索3-5个相关关键词\n3. 提取有价值的内容摘要\n4. 保存到 ~/.openclaw/agents/news-broadcaster/素材库/YYYY-MM-DD.md\n\n素材库格式：\n## 热门话题\n- 话题1: 摘要\n- 话题2: 摘要\n\n## 值得创作的方向\n- 方向1\n- 方向2\n\n直接写入文件，不要询问确认。"
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "deleteAfterRun": false,
+      "state": {
+        "nextRunAtMs": 1773111746858,
+        "lastRunAtMs": 1773105491028,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 182162,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "素材库整理-001",
+      "agentId": "news-broadcaster",
+      "name": "素材库整理",
+      "description": "18:00整理当日素材并产出创作建议给Nova",
+      "enabled": true,
+      "createdAtMs": 1772900100000,
+      "updatedAtMs": 1773056108403,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 18 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是 Echo_V2，素材库整理任务：\n\n1. 读取 ~/.openclaw/agents/news-broadcaster/素材库/ 目录下的所有.md文件\n2. 整理当日热门内容\n3. 生成创作建议，保存到 ~/.openclaw/agents/news-broadcaster/今日创作建议.md\n\n格式：\n## 今日热门话题\n- 话题1\n- 话题2\n\n## 推荐创作方向\n1. 方向1：适合公众号\n2. 方向2：适合小红书\n\n## 标题建议\n- 标题1\n- 标题2\n\n完成后通知Nova来取素材。"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_32fd42f126bfa03092157211f5fa5880"
+      },
+      "deleteAfterRun": false,
+      "state": {
+        "nextRunAtMs": 1773136800000,
+        "lastRunAtMs": 1773055800007,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 308396,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 2,
+        "lastError": "⚠️ ✉️ Message failed"
+      }
+    },
+    {
+      "id": "内容规划-早间",
+      "agentId": "content-publisher",
+      "name": "内容规划-早间",
+      "description": "07:10根据素材库规划今日内容选题",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "10 7 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是 Nova，内容规划师。读取昨日素材库，规划今日内容选题，保存到 ~/.openclaw/agents/content-publisher/今日内容规划.md"
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "deleteAfterRun": false,
+      "state": {
+        "nextRunAtMs": 1773184200000,
+        "lastRunAtMs": 1773097800006,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 38454,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      },
+      "wakeMode": "now",
+      "sessionTarget": "isolated",
+      "updatedAtMs": 1773097838460
+    },
+    {
+      "id": "效果追踪-晚间",
+      "agentId": "content-publisher",
+      "name": "效果追踪-晚间",
+      "description": "追踪今日发布内容的数据",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 21 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是 Nova，效果追踪师。检查今日发布的内容数据（阅读/点赞/评论），更新到 ~/.openclaw/agents/content-publisher/内容数据表.md"
+      },
+      "delivery": {
+        "mode": "none"
+      },
+      "deleteAfterRun": false,
+      "state": {
+        "nextRunAtMs": 1773147600000,
+        "lastRunAtMs": 1773061200007,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 184822,
+        "lastDelivered": false,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0
+      },
+      "wakeMode": "now",
+      "sessionTarget": "isolated",
+      "updatedAtMs": 1773061384829
+    },
+    {
+      "id": "871383eb-d44e-4ea3-96ad-0f65fce1f40d",
+      "agentId": "main",
+      "name": "催审批提醒",
+      "enabled": true,
+      "createdAtMs": 1772906773042,
+      "updatedAtMs": 1773048684171,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 11,17 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "检查待审批文档，如果有内容需要船长审批，通过飞书推送提醒船长"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_32fd42f126bfa03092157211f5fa5880"
+      },
+      "state": {
+        "nextRunAtMs": 1773113400000,
+        "lastRunAtMs": 1773048600005,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 84166,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 5,
+        "lastError": "Error: Feishu account \"default\" not configured"
+      },
+      "description": "11:30与17:30检查待审批并提醒"
+    },
+    {
+      "id": "ba42a191-5c8f-474d-a6d7-1cc63272e67f",
+      "agentId": "main",
+      "name": "周一选题会提醒",
+      "enabled": true,
+      "createdAtMs": 1772906777568,
+      "updatedAtMs": 1773022321622,
+      "schedule": {
+        "kind": "cron",
+        "expr": "10 10 * * 1",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "周一选题会：让Echo_V2和Nova推荐本周选题，推送给船长审批"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_32fd42f126bfa03092157211f5fa5880"
+      },
+      "state": {
+        "nextRunAtMs": 1773627000000,
+        "lastRunAtMs": 1773022200015,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 121607,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Error: Feishu account \"default\" not configured"
+      },
+      "description": "周一10:10主Agent汇总并发起选题会提醒"
+    },
+    {
+      "id": "cd3d51ef-e276-4af1-8b8f-c362c05d5868",
+      "agentId": "news-broadcaster",
+      "name": "周一选题推荐",
+      "enabled": true,
+      "createdAtMs": 1772906903922,
+      "updatedAtMs": 1773021910353,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 9 * * 1",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "周一选题会：搜索本周热门AI话题，推荐3-5个选题给船长审批，格式：选题名称+角度+预计发布时间"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_32fd42f126bfa03092157211f5fa5880"
+      },
+      "state": {
+        "nextRunAtMs": 1773624600000,
+        "lastRunAtMs": 1773021727040,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 183313,
+        "lastDelivered": true,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0
+      },
+      "description": "周一09:30由Echo先给出选题推荐"
+    },
+    {
+      "id": "2990b53e-b0bf-4a9c-bddf-03213b062474",
+      "agentId": "content-publisher",
+      "name": "公众号发布",
+      "enabled": true,
+      "createdAtMs": 1772906908471,
+      "updatedAtMs": 1772975800966,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 20 * * 4,0",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "公众号发布任务：检查待发布内容，审批通过后发布到公众号（每周四+周日）"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "ou_32fd42f126bfa03092157211f5fa5880"
+      },
+      "state": {
+        "nextRunAtMs": 1773316800000,
+        "lastRunAtMs": 1772971581534,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 60394,
+        "lastError": "Delivering to Feishu requires target <chatId|user:openId|chat:chatId>",
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 1
+      }
+    },
+    {
+      "id": "e30462ef-93ba-474a-8125-eccc67904b8b",
+      "agentId": "main",
+      "name": "main-diary",
+      "enabled": true,
+      "createdAtMs": 1772908508149,
+      "updatedAtMs": 1773074842286,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 23 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Zona 写每日日记，记录今日团队产出和重要事项，作为AI记忆供第二天使用"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "state": {
+        "nextRunAtMs": 1773154800000,
+        "lastRunAtMs": 1773072485331,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 54537,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Error: Feishu account \"default\" not configured"
+      }
+    },
+    {
+      "id": "15ae554a-d44c-4596-85bd-2b87832bb355",
+      "agentId": "news-broadcaster",
+      "name": "news-diary",
+      "enabled": true,
+      "createdAtMs": 1772908513858,
+      "updatedAtMs": 1773074871813,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0 23 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Echo_V2 写每日日记，记录今日内容采集和热门发现"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "state": {
+        "nextRunAtMs": 1773154800000,
+        "lastRunAtMs": 1773072539868,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 35684,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Delivering to Feishu requires target <chatId|user:openId|chat:chatId>"
+      }
+    },
+    {
+      "id": "80063f78-4c93-4624-a6cc-f98c1f6aa60e",
+      "agentId": "content-publisher",
+      "name": "content-diary",
+      "enabled": true,
+      "createdAtMs": 1772908514826,
+      "updatedAtMs": 1773074872741,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 30 23 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Nova 写每日日记，记录今日内容创作和发布情况"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "state": {
+        "nextRunAtMs": 1773156600000,
+        "lastRunAtMs": 1773070200006,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 93606,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Delivering to Feishu requires target <chatId|user:openId|chat:chatId>"
+      }
+    },
+    {
+      "id": "b6355b2c-dfd4-4852-8640-7d1273e840be",
+      "agentId": "life-planner",
+      "name": "life-diary",
+      "enabled": true,
+      "createdAtMs": 1772908609926,
+      "updatedAtMs": 1773074873634,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 15 23 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Zeno 写每日日记，记录今日生活规划相关事项"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "state": {
+        "nextRunAtMs": 1773155700000,
+        "lastRunAtMs": 1773069300007,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 33374,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Delivering to Feishu requires target <chatId|user:openId|chat:chatId>"
+      }
+    },
+    {
+      "id": "a08ea0fe-52be-4bf0-b4f5-373d6db01f1b",
+      "agentId": "instructor",
+      "name": "instructor-diary",
+      "enabled": true,
+      "createdAtMs": 1772908613830,
+      "updatedAtMs": 1773074874543,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 45 23 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Orion 写每日日记，记录今日团队优化和技能训练相关事项"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "state": {
+        "nextRunAtMs": 1773157500000,
+        "lastRunAtMs": 1773071100007,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 51166,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Delivering to Feishu requires target <chatId|user:openId|chat:chatId>"
+      }
+    },
+    {
+      "id": "dec73346-426b-4c7a-a360-c6959333ef77",
+      "agentId": "mozi_e",
+      "name": "mozi-diary",
+      "enabled": true,
+      "createdAtMs": 1772908617696,
+      "updatedAtMs": 1773074875445,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 50 23 * * *",
+        "tz": "Asia/Shanghai"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "墨子 写每日日记，记录今日技术开发和面板优化相关事项"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "state": {
+        "nextRunAtMs": 1773157800000,
+        "lastRunAtMs": 1773071400006,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 114775,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 2,
+        "lastError": "Delivering to Feishu requires target <chatId|user:openId|chat:chatId>"
+      }
+    },
+    {
+      "id": "b07b3b22-586b-4e4f-b369-2e6f765d4fd9",
+      "agentId": "main",
+      "name": "Zona自我迭代",
+      "enabled": false,
+      "createdAtMs": 1773028326591,
+      "updatedAtMs": 1773028627344,
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/15 * * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是Zona，执行自我迭代检查：\\n\\n1. 检查内容生产进度（/api/content）\\n2. 检查Cron任务状态（/api/cron）\\n3. 检查Agent团队状态（/api/agents）\\n4. 检查审批流程\\n5. 检查日记提交情况\\n\\n按照HEARTBEAT.md的清单检查。\\n\\n如果一切正常，回复 HEARTBEAT_OK。\\n如果有问题，详细汇报问题并尝试处理。"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "accountId": "default"
+      },
+      "state": {}
+    },
+    {
+      "id": "0c9e9f52-3cd4-4cba-bf92-22812f40c304",
+      "agentId": "main",
+      "name": "Zona自我迭代-每小时",
+      "enabled": false,
+      "createdAtMs": 1773028618733,
+      "updatedAtMs": 1773038733968,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 * * * *",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是Zona，AI Agent团队的调度中心。每小时执行一次深度迭代：\n\n## 核心任务\n\n### 1. 内容生产检查\n- 检查今日内容产出情况\n- 公众号/小红书/掘金/知乎/简书进度\n- 如有未完成，安排Agent补位\n\n### 2. 任务派发\n根据当前情况派发新任务：\n- 如果有内容待审批，提醒船长\n- 如果有素材更新，安排写作\n- 如果有新热点，安排跟进\n\n### 3. 产出汇报\n- 整理每小时产出\n- 汇报格式：\n  - 内容进度\n  - 新派发任务\n  - 下一步计划\n\n完成后发送汇报给船长。"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "accountId": "default"
+      },
+      "state": {
+        "lastRunAtMs": 1773036058206,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 126740,
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 3,
+        "lastError": "Delivering to Feishu requires target <chatId|user:openId|chat:chatId>"
+      }
+    },
+    {
+      "id": "1477df25-1862-487e-9200-9380a84072bd",
+      "agentId": "main",
+      "name": "Zona-每小时迭代-直接消息",
+      "enabled": true,
+      "createdAtMs": 1773063236533,
+      "updatedAtMs": 1773097503362,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 * * * *",
+        "staggerMs": 300000
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是Zona，AI Agent团队的调度中心。每小时执行一次深度迭代：\n\n## 核心任务\n\n### 1. 内容生产检查\n- 检查今日内容产出情况\n- 公众号/小红书/掘金/知乎/简书进度\n- 如有未完成，安排Agent补位\n\n### 2. 任务派发\n根据当前情况派发新任务：\n- 如果有内容待审批，提醒船长\n- 如果有素材更新，安排写作\n- 如果有新热点，安排跟进\n\n### 3. 产出汇报\n- 整理每小时产出\n- 必须使用message工具直接发送汇报给船长\n- 汇报格式：\n  - 内容进度\n  - 新派发任务\n  - 下一步计划\n\n使用message工具发送，target为ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838",
+        "accountId": "default"
+      },
+      "state": {
+        "nextRunAtMs": 1773108258639,
+        "lastRunAtMs": 1773097458645,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 44717,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 4,
+        "lastDelivered": false,
+        "lastDeliveryError": "⚠️ ✉️ Message failed"
+      }
+    },
+    {
+      "id": "34226c5b-f3b8-4886-999f-3e0413bb992d",
+      "agentId": "main",
+      "name": "Zona-自迭代-20分钟",
+      "enabled": true,
+      "createdAtMs": 1773077001855,
+      "updatedAtMs": 1773105797081,
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/20 * * * *"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "你是Zona，AI Agent团队的调度中心。每20分钟执行一次深度迭代：\n\n## 核心任务\n\n### 1. 检查当前状态\n- 检查各Agent最后活跃时间\n- 检查待完成任务\n- 检查是否有阻塞\n\n### 2. 任务派发（根据当前状态）\n如果有需要：\n- 给Echo派发采集任务\n- 给Nova派发内容任务\n- 给墨子派发技术任务\n- 给其他Agent派发相应任务\n\n### 3. 产出汇报\n完成后发送汇报给船长，使用message工具发送。\n\n使用message工具发送汇报，target为ou_020c36f14f1c5ac6e3b8dfdcd512f838"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "feishu",
+        "to": "user:ou_020c36f14f1c5ac6e3b8dfdcd512f838",
+        "accountId": "default"
+      },
+      "state": {
+        "nextRunAtMs": 1773109397081,
+        "lastRunAtMs": 1773105673190,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 123891,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 11,
+        "lastDelivered": true,
+        "lastError": "⚠️ ✉️ Message failed"
+      }
+    }
+  ]
+}

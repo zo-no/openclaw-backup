@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.7",
+    "lastTouchedAt": "2026-03-08T13:00:47.578Z"
+  },
+  "env": {
+    "vars": {
+      "TAVILY_API_KEY": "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"
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-08T13:00:47.563Z",
+    "lastRunVersion": "2026.3.7",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "minimax-cn:default": {
+        "provider": "minimax-cn",
+        "mode": "api_key"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "minimax-cn": {
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "api": "anthropic-messages",
+        "authHeader": true,
+        "models": [
+          {
+            "id": "MiniMax-M2.5",
+            "name": "MiniMax M2.5",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.3,
+              "output": 1.2,
+              "cacheRead": 0.03,
+              "cacheWrite": 0.12
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "custom-ark-cn-beijing-volces-com": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+        "apiKey": "69be24e0-99d5-41e3-a9e5-eb08042fa3c8",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "deepseek-v3.2",
+            "name": "deepseek-v3.2 (Custom Provider)",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
+      "custom-coding-dashscope-aliyuncs-com": {
+        "baseUrl": "https://coding.dashscope.aliyuncs.com/v1",
+        "apiKey": "sk-sp-1b9b06007dd84658857a89481ece1e3a",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "kimi-k2.5",
+            "name": "kimi-k2.5 (Custom Provider)",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 16000,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "minimax-cn/MiniMax-M2.5",
+        "fallbacks": [
+          "custom-ark-cn-beijing-volces-com/deepseek-v3.2"
+        ]
+      },
+      "models": {
+        "minimax-cn/MiniMax-M2.5": {
+          "alias": "Minimax"
+        },
+        "custom-ark-cn-beijing-volces-com/deepseek-v3.2": {},
+        "custom-coding-dashscope-aliyuncs-com/kimi-k2.5": {
+          "alias": "kimi-k2.5"
+        }
+      },
+      "workspace": "/Users/kualshown/.openclaw/agents/main/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "heartbeat": {
+        "every": "5m",
+        "activeHours": {
+          "start": "07:00",
+          "end": "00:00"
+        }
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 12
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "workspace": "/Users/kualshown/.openclaw/agents/main/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/main/agent",
+        "heartbeat": {
+          "every": "5m",
+          "activeHours": {
+            "start": "08:00",
+            "end": "23:00"
+          }
+        },
+        "identity": {
+          "name": "Zona",
+          "emoji": "🐱🚀"
+        },
+        "subagents": {
+          "allowAgents": [
+            "life-planner",
+            "news-broadcaster",
+            "content-publisher",
+            "instructor",
+            "mozi_e",
+            "quant",
+            "product-manager"
+          ]
+        }
+      },
+      {
+        "id": "life-planner",
+        "name": "life-planner",
+        "workspace": "/Users/kualshown/.openclaw/agents/life-planner/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/life-planner/agent",
+        "identity": {
+          "name": "Zeno",
+          "emoji": "🦝🚀"
+        },
+        "subagents": {
+          "allowAgents": [
+            "main",
+            "news-broadcaster",
+            "content-publisher",
+            "instructor",
+            "mozi_e",
+            "quant"
+          ]
+        }
+      },
+      {
+        "id": "news-broadcaster",
+        "name": "news-broadcaster",
+        "workspace": "/Users/kualshown/.openclaw/agents/news-broadcaster/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/news-broadcaster/agent",
+        "identity": {
+          "name": "Echo_V2",
+          "emoji": "🐰🚀"
+        },
+        "subagents": {
+          "allowAgents": [
+            "main",
+            "life-planner",
+            "content-publisher",
+            "instructor",
+            "mozi_e",
+            "quant"
+          ]
+        }
+      },
+      {
+        "id": "content-publisher",
+        "name": "content-publisher",
+        "workspace": "/Users/kualshown/.openclaw/agents/content-publisher/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/content-publisher/agent",
+        "model": "minimax-cn/MiniMax-M2.5",
+        "identity": {
+          "name": "Nova",
+          "emoji": "🦊🚀"
+        },
+        "subagents": {
+          "allowAgents": [
+            "main",
+            "life-planner",
+            "news-broadcaster",
+            "instructor",
+            "mozi_e",
+            "quant"
+          ]
+        }
+      },
+      {
+        "id": "instructor",
+        "name": "Instructor",
+        "workspace": "/Users/kualshown/.openclaw/agents/instructor/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/instructor/agent",
+        "identity": {
+          "name": "Orion",
+          "emoji": "🐿️🚀"
+        },
+        "subagents": {
+          "allowAgents": [
+            "main",
+            "life-planner",
+            "news-broadcaster",
+            "content-publisher",
+            "mozi_e",
+            "quant"
+          ]
+        }
+      },
+      {
+        "id": "mozi_e",
+        "name": "mozi_e",
+        "workspace": "/Users/kualshown/.openclaw/agents/mozi_e/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/mozi_e/agent",
+        "identity": {
+          "name": "墨子",
+          "emoji": "🦫"
+        },
+        "subagents": {
+          "allowAgents": [
+            "main",
+            "life-planner",
+            "news-broadcaster",
+            "content-publisher",
+            "instructor",
+            "quant"
+          ]
+        }
+      },
+      {
+        "id": "quant",
+        "name": "quant",
+        "workspace": "/Users/kualshown/.openclaw/agents/quant/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/quant/agent",
+        "subagents": {
+          "allowAgents": [
+            "main",
+            "life-planner",
+            "news-broadcaster",
+            "content-publisher",
+            "instructor",
+            "mozi_e"
+          ]
+        }
+      },
+      {
+        "id": "product-manager",
+        "name": "product-manager",
+        "workspace": "/Users/kualshown/.openclaw/agents/product-manager/workspace",
+        "agentDir": "/Users/kualshown/.openclaw/agents/product-manager/agent"
+      }
+    ]
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "enabled": false
+      },
+      "fetch": {
+        "enabled": true
+      }
+    },
+    "media": {
+      "image": {
+        "enabled": true,
+        "maxChars": 500,
+        "models": [
+          {
+            "provider": "custom-coding-dashscope-aliyuncs-com",
+            "model": "kimi-k2.5",
+            "capabilities": [
+              "image"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "life-planner",
+      "match": {
+        "channel": "feishu",
+        "accountId": "life-planner"
+      }
+    },
+    {
+      "agentId": "news-broadcaster",
+      "match": {
+        "channel": "feishu",
+        "accountId": "news-broadcaster"
+      }
+    },
+    {
+      "agentId": "instructor",
+      "match": {
+        "channel": "feishu",
+        "accountId": "instructor"
+      }
+    },
+    {
+      "agentId": "content-publisher",
+      "match": {
+        "channel": "feishu",
+        "accountId": "content-publisher"
+      }
+    },
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "default"
+      }
+    },
+    {
+      "agentId": "mozi_e",
+      "match": {
+        "channel": "feishu",
+        "accountId": "mozi_e"
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "boot-md": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "enabled": false,
+      "dmPolicy": "allowlist",
+      "selfChatMode": true,
+      "allowFrom": [
+        "+18161001152"
+      ],
+      "groupPolicy": "allowlist",
+      "debounceMs": 0,
+      "mediaMaxMb": 50
+    },
+    "feishu": {
+      "enabled": true,
+      "domain": "feishu",
+      "tools": {
+        "doc": false
+      },
+      "accounts": {
+        "default": "main",
+        "main": {
+          "appId": "cli_a5eb226b9e38100b",
+          "appSecret": "CADhbSvTjGnd7TVJARXQUcqgx1A4nURO"
+        },
+        "life-planner": {
+          "appId": "cli_a9281a66e0b9dcc6",
+          "appSecret": "o6RYsciOgvNseyWgd72esf2to78CV32w"
+        },
+        "instructor": {
+          "appId": "cli_a9294363443a9bb3",
+          "appSecret": "yKLear3qwg783MON1T8QtbUXv4J4bVmB"
+        },
+        "news-broadcaster": {
+          "appId": "cli_a92ec4e2b338dbef",
+          "appSecret": "AA2GJovvwFF5NAA028AstRI7HeHTzUTl"
+        },
+        "content-publisher": {
+          "appId": "cli_a92f03c930385bc0",
+          "appSecret": "fqSUMSutoQ6C397ink5Mqe810B4tSAsL"
+        },
+        "mozi_e": {
+          "appId": "cli_a92d414f98f89cd1",
+          "appSecret": "Jqy1w3QdqdCdyQGUfLkwKbF1izNNRcsZ"
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789",
+        "http://192.168.5.129:18789"
+      ],
+      "dangerouslyAllowHostHeaderOriginFallback": false
+    },
+    "auth": {
+      "mode": "token",
+      "token": "73f50462623f74986dc03d03a638eb3c237ec80e68ce5b03",
+      "rateLimit": {
+        "maxAttempts": 10,
+        "windowMs": 60000,
+        "lockoutMs": 300000,
+        "exemptLoopback": true
+      }
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "canvas.present",
+        "canvas.hide",
+        "canvas.navigate",
+        "canvas.eval",
+        "canvas.snapshot",
+        "canvas.a2ui.push",
+        "canvas.a2ui.pushJSONL",
+        "canvas.a2ui.reset"
+      ]
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "plugins": {
+    "load": {
+      "paths": [
+        "/Users/kualshown/.openclaw/workspace/skills/lingzhu/extension"
+      ]
+    },
+    "entries": {
+      "feishu": {
+        "enabled": true
+      },
+      "whatsapp": {
+        "enabled": true
+      },
+      "lingzhu": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "lingzhu": {
+        "source": "path",
+        "sourcePath": "/Users/kualshown/.openclaw/workspace/skills/lingzhu/extension",
+        "installPath": "/Users/kualshown/.openclaw/workspace/skills/lingzhu/extension",
+        "version": "1.0.0",
+        "installedAt": "2026-02-28T07:43:39.101Z"
+      }
+    }
+  }
+}

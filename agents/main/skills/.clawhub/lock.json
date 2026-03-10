@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "feishu-bridge": {
+      "version": "1.0.0",
+      "installedAt": 1772566029690
+    },
+    "feishu-card": {
+      "version": "1.4.11",
+      "installedAt": 1772566042022
+    }
+  }
+}

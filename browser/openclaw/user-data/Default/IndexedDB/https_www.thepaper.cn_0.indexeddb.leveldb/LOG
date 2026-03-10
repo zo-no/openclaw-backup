@@ -1,0 +1,7 @@
+2026/03/01-13:31:52.473 2616105 Reusing MANIFEST /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_www.thepaper.cn_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/01-13:31:52.473 2616105 Recovering log #4
+2026/03/01-13:31:52.473 2616105 Reusing old log /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_www.thepaper.cn_0.indexeddb.leveldb/000004.log 
+2026/03/01-13:31:52.491 2616126 Level-0 table #8: started
+2026/03/01-13:31:52.491 2616126 Level-0 table #8: 1086 bytes OK
+2026/03/01-13:31:52.492 2616126 Delete type=0 #4
+2026/03/01-13:31:52.492 2616105 Manual compaction at level-0 from '\x00\x02\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x03\x00\x00\x00' @ 0 : 0; will stop at (end)

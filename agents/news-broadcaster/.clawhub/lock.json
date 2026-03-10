@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "deep-research-pro": {
+      "version": "1.0.2",
+      "installedAt": 1772542032513
+    },
+    "feishu-card": {
+      "version": "1.4.11",
+      "installedAt": 1772700658732
+    }
+  }
+}

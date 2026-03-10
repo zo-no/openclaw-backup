@@ -1,0 +1,6 @@
+2026/03/08-19:01:16.566 702b8dd Creating DB /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_zhuanlan.zhihu.com_0.indexeddb.leveldb since it was missing.
+2026/03/08-19:01:16.569 702b8dd Reusing MANIFEST /Users/kualshown/.openclaw/browser/openclaw/user-data/Default/IndexedDB/https_zhuanlan.zhihu.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/08-19:01:26.238 702b8df Level-0 table #5: started
+2026/03/08-19:01:26.239 702b8df Level-0 table #5: 38137 bytes OK
+2026/03/08-19:01:26.242 702b8df Delete type=0 #3
+2026/03/08-19:01:26.242 702b8df Manual compaction at level-0 from (begin) .. (end); will stop at (end)

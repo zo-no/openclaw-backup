@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEO审批面板 - 螺旋叙事号</title>
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- 图标库 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 简化设计 -->
+  <link rel="stylesheet" href="simple-design.css">
+  <!-- 自定义样式 -->
+  <style>
+    /* 1. 顶部区域 */
+    .header {
+      background: linear-gradient(135deg, #1a73e8 0%, #9334e6 100%);
+      color: white;
+      padding: var(--space-3) 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--space-2);
+    }
+    
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    
+    /* 2. 统计卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-2);
+      margin: var(--space-3) 0;
+    }
+    
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--space-3);
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .stat-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: white;
+    }
+    
+    .pending .stat-icon { background: #fbbc04; }
+    .approved .stat-icon { background: #34a853; }
+    .in-progress .stat-icon { background: #1a73e8; }
+    .rejected .stat-icon { background: #ea4335; }
+    
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    
+    /* 3. 简单按钮 */
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 90%, black);
+    }
+    
+    .btn-secondary {
+      background: #f1f3f4;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    
+    .btn-secondary:hover {
+      background: #e8eaed;
+    }
+    
+    /* 4. 文档表格 */
+    .documents-section {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: var(--space-3) 0;
+    }
+    
+    .documents-header {
+      padding: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .documents-table {
+      overflow-x: auto;
+    }
+    
+    .documents-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .documents-table th {
+      background: #f8f9fa;
+      padding: 12px;
+      text-align: left;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .documents-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    
+    .documents-table tr:hover td {
+      background: #f8f9fa;
+    }
+    
+    /* 5. 徽章 */
+    .badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+    
+    .badge-pending { background: #fef7e0; color: #f29900; }
+    .badge-approved { background: #e6f4ea; color: #137333; }
+    .badge-in-progress { background: #e8f0fe; color: #1a73e8; }
+    .badge-rejected { background: #fce8e6; color: #c5221f; }
+    
+    /* 6. 加载状态 */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e8eaed;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* 7. 状态摘要 */
+    .status-summary {
+      display: flex;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: var(--space-3) 0;
+    }
+    
+    .status-bar {
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <!-- 顶部导航 -->
+    <header class="header">
+      <div class="header-content">
+        <h1>
+          <i class="fas fa-rocket"></i>
+          CEO审批面板
+        </h1>
+        <div class="action-buttons">
+          <button class="btn btn-primary" @click="refreshData">
+            <i class="fas fa-sync-alt"></i>
+            刷新
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container">
+      <!-- 统计卡片 -->
+      <section class="stats-grid">
+        <div class="stat-card pending">
+          <div class="stat-content">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.pending || 0 }}</div>
+              <div class="stat-label">待审批</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card approved">
+          <div class="stat-content">
+            <div class="stat-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.approved || 0 }}</div>
+              <div class="stat-label">已通过</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card in-progress">
+          <div class="stat-content">
+            <div class="stat-icon">
+              <i class="fas fa-sync-alt"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.in_progress || 0 }}</div>
+              <div class="stat-label">进行中</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card rejected">
+          <div class="stat-content">
+            <div class="stat-icon">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div>
+              <div class="stat-value">{{ stats.rejected || 0 }}</div>
+              <div class="stat-label">已驳回</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 状态摘要 -->
+      <div class="status-summary">
+        <div class="status-bar pending" :style="{ width: calculatePercentage('pending') + '%' }"></div>
+        <div class="status-bar approved" :style="{ width: calculatePercentage('approved') + '%' }"></div>
+        <div class="status-bar in-progress" :style="{ width: calculatePercentage('in_progress') + '%' }"></div>
+        <div class="status-bar rejected" :style="{ width: calculatePercentage('rejected') + '%' }"></div>
+      </div>
+
+      <!-- 文档列表 -->
+      <section class="documents-section">
+        <div class="documents-header">
+          <h2>文档列表</h2>
+          <div class="filters">
+            <button class="btn btn-secondary" @click="setFilter('all')">全部</button>
+            <button class="btn btn-secondary" @click="setFilter('pending')">待审批</button>
+            <button class="btn btn-secondary" @click="setFilter('approved')">已通过</button>
+            <button class="btn btn-secondary" @click="setFilter('rejected')">已驳回</button>
+          </div>
+        </div>
+
+        <div class="documents-table">
+          <table>
+            <thead>
+              <tr>
+                <th>标题</th>
+                <th>提交人</th>
+                <th>状态</th>
+                <th>提交时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="doc in filteredDocuments" :key="doc.id">
+                <td>
+                  <strong>{{ doc.title }}</strong>
+                  <div style="font-size: 0.875rem; color: #666; margin-top: 4px;">
+                    {{ doc.description || '无描述' }}
+                  </div>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i :class="getRoleIcon(doc.author_role)"></i>
+                    <span>{{ doc.author_name }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span :class="'badge badge-' + doc.status">
+                    {{ getStatusLabel(doc.status) }}
+                  </span>
+                </td>
+                <td>{{ formatDate(doc.submit_time) }}</td>
+                <td>
+                  <button class="btn btn-primary" @click="approveDocument(doc.id)" 
+                          v-if="doc.status === 'pending'">
+                    <i class="fas fa-check"></i>
+                    通过
+                  </button>
+                  <button class="btn btn-secondary" @click="rejectDocument(doc.id)"
+                          v-if="doc.status === 'pending'">
+                    <i class="fas fa-times"></i>
+                    驳回
+                  </button>
+                </td>
+              </tr>
+              <tr v-if="filteredDocuments.length === 0">
+                <td colspan="5" style="text-align: center; padding: 40px;">
+                  <i class="fas fa-inbox" style="font-size: 3rem; color: #ddd; margin-bottom: 16px;"></i>
+                  <p style="color: #999;">暂无文档</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- 加载状态 -->
+    <div v-if="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+      setup() {
+        // 简单数据模型
+        const loading = ref(false);
+        const stats = ref({});
+        const documents = ref([]);
+        const activeFilter = ref('all');
+
+        // 获取数据
+        const refreshData = async () => {
+          loading.value = true;
+          try {
+            // 获取统计信息
+            // 获取文档列表
+
+          } catch (error) {
+            console.error('数据加载失败:', error);
+            alert('数据加载失败');
+          } finally {
+            loading.value = false;
+          }
+        };
+
+        // 计算属性
+        const filteredDocuments = computed(() => {
+          if (activeFilter.value === 'all') return documents.value;
+          return documents.value.filter(doc => doc.status === activeFilter.value);
+        });
+
+        // 简单方法
+        const setFilter = (filter) => {
+          activeFilter.value = filter;
+        };
+
+        const calculatePercentage = (status) => {
+          const total = Object.values(stats.value).reduce((sum, val) => sum + (val || 0), 0);
+          if (total === 0) return 0;
+          return ((stats.value[status] || 0) / total * 100).toFixed(1);
+        };
+
+        const getRoleIcon = (role) => {
+          const icons = {
+            captain: 'fas fa-crown',
+            hr: 'fas fa-users',
+            engineer: 'fas fa-code',
+            instructor: 'fas fa-graduation-cap',
+            product_manager: 'fas fa-tasks',
+            agent: 'fas fa-robot'
+          };
+          return icons[role] || 'fas fa-user';
+        };
+
+        const getStatusLabel = (status) => {
+          const labels = {
+            draft: '草稿',
+            pending: '待审批',
+            in_progress: '进行中',
+            approved: '已通过',
+            rejected: '已驳回'
+          };
+          return labels[status] || status;
+        };
+
+        const formatDate = (dateString) => {
+          if (!dateString) return '';
+          const date = new Date(dateString);
+          return date.toLocaleDateString('zh-CN') + ' ' + date.toLocaleTimeString('zh-CN', { 
+            hour: '2-digit', minute: '2-digit' 
+          });
+        };
+
+        const approveDocument = (id) => {
+          if (confirm('确定通过此文档吗？')) {
+            alert('文档已通过');
+            refreshData();
+          }
+        };
+
+        const rejectDocument = (id) => {
+          const reason = prompt('请输入驳回原因:');
+          if (reason) {
+            alert('文档已驳回: ' + reason);
+            refreshData();
+          }
+        };
+
+        // 初始化
+        onMounted(() => {
+          // 填充测试数据
+          documents.value = [
+            {
+              id: 1,
+              title: '团队价值观手册',
+              description: '定义了团队的核心理念',
+              status: 'pending',
+              author_name: 'Zona',
+              author_role: 'hr',
+              submit_time: '2026-03-07 14:30:00'
+            },
+            {
+              id: 2,
+              title: 'API接口设计文档',
+              description: '系统API接口设计',
+              status: 'approved',
+              author_name: 'Zeno',
+              author_role: 'engineer',
+              submit_time: '2026-03-05 11:20:00'
+            }
+          ];
+          
+          stats.value = {
+            pending: 1,
+            approved: 1,
+            in_progress: 0,
+            rejected: 0
+          };
+        });
+
+        return {
+          loading,
+          stats,
+          documents,
+          activeFilter,
+          filteredDocuments,
+          refreshData,
+          setFilter,
+          calculatePercentage,
+          getRoleIcon,
+          getStatusLabel,
+          formatDate,
+          approveDocument,
+          rejectDocument
+        };
+      }
+    }).mount('#app');
+  </script>
+
+  <style>
+    [v-cloak] { display: none; }
+  </style>
+</body>
+</html>

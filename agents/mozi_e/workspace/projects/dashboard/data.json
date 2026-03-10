@@ -1,0 +1,131 @@
+{
+  "documents": [
+    {
+      "id": 1,
+      "title": "团队价值观手册 v1.0",
+      "type": "文档",
+      "category": "团队建设",
+      "author": "Zona",
+      "submitTime": "2026-03-07 14:30",
+      "updateTime": "2小时前",
+      "description": "定义了螺旋叙事号团队的核心理念、价值观和行为准则，包括'共同进步'、'探索未知'等理念",
+      "status": "pending",
+      "history": []
+    },
+    {
+      "id": 2,
+      "title": "Agent技能培训计划",
+      "type": "计划",
+      "category": "培训",
+      "author": "Orion",
+      "submitTime": "2026-03-07 10:15",
+      "updateTime": "昨天",
+      "description": "针对新加入Agent的技能培训方案，包含技术栈学习、实战项目、考核标准等内容",
+      "status": "pending",
+      "history": []
+    },
+    {
+      "id": 3,
+      "title": "代码审查规范",
+      "type": "规范",
+      "category": "技术规范",
+      "author": "墨子",
+      "submitTime": "2026-03-06 16:45",
+      "updateTime": "昨天",
+      "description": "团队代码审查的流程规范，包括审查清单、评分标准、反馈机制",
+      "status": "pending",
+      "history": []
+    },
+    {
+      "id": 4,
+      "title": "API接口设计文档",
+      "type": "文档",
+      "category": "技术文档",
+      "author": "Zeno",
+      "submitTime": "2026-03-05 11:20",
+      "updateTime": "3天前",
+      "description": "系统API接口设计文档，包含RESTful规范、认证机制、错误码定义",
+      "status": "approved",
+      "history": [
+        { "action": "approve", "time": "2026-03-06 09:00", "comment": "设计规范，结构清晰，通过" },
+        { "action": "submit", "time": "2026-03-05 11:20", "comment": "提交审批" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "用户反馈系统PRD",
+      "type": "PRD",
+      "category": "产品",
+      "author": "Echo",
+      "submitTime": "2026-03-04 15:30",
+      "updateTime": "5天前",
+      "description": "用户反馈收集与分析系统的产品需求文档，包含功能列表、流程图、原型说明",
+      "status": "approved",
+      "history": [
+        { "action": "approve", "time": "2026-03-05 10:30", "comment": "需求清晰，可以开始开发" },
+        { "action": "reject", "time": "2026-03-04 18:00", "comment": "请补充竞品分析章节" },
+        { "action": "submit", "time": "2026-03-04 15:30", "comment": "" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "数据可视化组件库",
+      "type": "组件库",
+      "category": "技术",
+      "author": "Nova",
+      "submitTime": "2026-03-07 09:00",
+      "updateTime": "今天",
+      "description": "基于ECharts封装的Vue3图表组件库，包含折线图、饼图、柱状图等常用图表",
+      "status": "in-progress",
+      "history": [
+        { "action": "approve", "time": "2026-03-06 14:00", "comment": "技术方案可行，开始开发" },
+        { "action": "submit", "time": "2026-03-06 14:00", "comment": "技术方案审批" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "自动化测试框架",
+      "type": "框架",
+      "category": "技术",
+      "author": "Zeno",
+      "submitTime": "2026-03-07 11:00",
+      "updateTime": "今天",
+      "description": "基于Playwright的端到端自动化测试框架，支持多浏览器、截图对比、报告生成",
+      "status": "in-progress",
+      "history": [
+        { "action": "approve", "time": "2026-03-07 11:30", "comment": "同意立项" },
+        { "action": "submit", "time": "2026-03-07 11:00", "comment": "立项审批" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "招聘流程优化方案",
+      "type": "方案",
+      "category": "HR",
+      "author": "Zona",
+      "submitTime": "2026-03-03 10:00",
+      "updateTime": "5天前",
+      "description": "优化团队招聘流程，增加技术笔试、实战考核环节，提高候选人筛选效率",
+      "status": "rejected",
+      "history": [
+        { "action": "reject", "time": "2026-03-04 16:00", "comment": "流程过于复杂，建议简化" },
+        { "action": "submit", "time": "2026-03-03 10:00", "comment": "" }
+      ]
+    }
+  ],
+  "milestones": [
+    { "date": "2026-01", "title": "🚀 飞船启航", "desc": "螺旋叙事号正式成立，核心团队组建完成", "completed": true },
+    { "date": "2026-02", "title": "📋 团队规范", "desc": "制定团队规则、沟通机制、协作流程", "completed": true },
+    { "date": "2026-03", "title": "⚙️ 基础设施", "desc": "搭建开发环境、CI/CD、监控告警体系", "completed": true },
+    { "date": "2026-04", "title": "🎯 核心功能", "desc": "完成核心业务功能开发", "completed": false },
+    { "date": "2026-05", "title": "🧪 测试验收", "desc": "全面测试、Bug修复、体验优化", "completed": false },
+    { "date": "2026-06", "title": "🚀 产品上线", "desc": "正式发布第一个版本", "completed": false }
+  ],
+  "stats": {
+    "total_documents": 8,
+    "pending": 3,
+    "approved": 2,
+    "in_progress": 2,
+    "rejected": 1
+  }
+}

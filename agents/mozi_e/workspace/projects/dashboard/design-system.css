@@ -1,0 +1,306 @@
+/* CEO审批Dashboard - 现代设计系统 v2.0 */
+/* 基于superdesign skill的最佳实践 */
+
+/* ==================== 1. 字体导入 ==================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ==================== 2. CSS重置 ==================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==================== 3. 设计系统变量 ==================== */
+:root {
+  /* ===== 基础颜色系统 (oklch色彩空间) ===== */
+  --background: oklch(0.985 0 0);        /* 接近白色 */
+  --foreground: oklch(0.145 0 0);        /* 接近黑色 */
+  --card-bg: oklch(1 0 0);               /* 纯白色 */
+  
+  /* ===== 主色 - 团队主题 ===== */
+  --primary: oklch(0.65 0.25 260);       /* 深蓝色 - 专业感 */
+  --primary-light: oklch(0.75 0.15 260); /* 浅蓝色 */
+  --primary-dark: oklch(0.55 0.25 260);  /* 深蓝色 */
+  --primary-foreground: oklch(1 0 0);    /* 白色文字 */
+  
+  /* ===== 辅助色 ===== */
+  --secondary: oklch(0.97 0.02 260);     /* 浅蓝灰 */
+  --secondary-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);              /* 浅灰色 */
+  --muted-foreground: oklch(0.556 0 0);  /* 中灰色文字 */
+  
+  /* ===== 状态色 ===== */
+  --success: oklch(0.55 0.24 120);       /* 成功绿 */
+  --success-light: oklch(0.85 0.15 120);
+  --warning: oklch(0.65 0.25 50);        /* 警告橙 */
+  --warning-light: oklch(0.85 0.15 50);
+  --danger: oklch(0.55 0.25 25);         /* 危险红 */
+  --danger-light: oklch(0.85 0.15 25);
+  --info: oklch(0.65 0.2 220);           /* 信息蓝 */
+  --info-light: oklch(0.85 0.1 220);
+  
+  /* ===== 品牌色 ===== */
+  --brand-purple: oklch(0.55 0.25 300);  /* 紫色 */
+  --brand-teal: oklch(0.65 0.2 180);     /* 青色 */
+  --brand-cyan: oklch(0.7 0.18 210);     /* 青色 */
+  
+  /* ===== UI元素 ===== */
+  --border: oklch(0.92 0 0);             /* 边框色 */
+  --border-light: oklch(0.96 0 0);       /* 浅边框 */
+  --border-dark: oklch(0.85 0 0);        /* 深边框 */
+  
+  /* ===== 圆角系统 ===== */
+  --radius-sm: 0.375rem;  /* 6px */
+  --radius: 0.75rem;      /* 12px */
+  --radius-lg: 1rem;      /* 16px */
+  --radius-xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;  /* 圆形 */
+  
+  /* ===== 字体系统 ===== */
+  --font-sans: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+  
+  /* ===== 间距系统 ===== */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  
+  /* ===== 阴影系统 ===== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.1), 0 24px 48px rgba(0, 0, 0, 0.1);
+  
+  /* ===== 动画曲线 ===== */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  
+  /* ===== Z-index ===== */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal: 1040;
+  --z-popover: 1050;
+  --z-tooltip: 1060;
+}
+
+/* ==================== 4. 暗色模式 ==================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.145 0 0);        /* 深色背景 */
+    --foreground: oklch(0.985 0 0);        /* 浅色文字 */
+    --card-bg: oklch(0.2 0 0);             /* 深色卡片 */
+    
+    --primary: oklch(0.75 0.2 260);        /* 亮蓝色 */
+    --primary-light: oklch(0.65 0.15 260);
+    --primary-dark: oklch(0.85 0.25 260);
+    --primary-foreground: oklch(0.145 0 0);
+    
+    --secondary: oklch(0.25 0.1 260);      /* 深蓝灰 */
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.25 0 0);              /* 深灰色 */
+    --muted-foreground: oklch(0.7 0 0);    /* 浅灰文字 */
+    
+    --border: oklch(0.3 0 0);              /* 深色边框 */
+    --border-light: oklch(0.25 0 0);
+    --border-dark: oklch(0.35 0 0);
+    
+    /* 调整阴影为深色模式 */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4), 0 8px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5), 0 24px 48px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ==================== 5. 基础样式 ==================== */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  font-size: 1rem;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== 6. 排版系统 ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin-bottom: var(--space-4);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.15s var(--ease-in-out);
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* ==================== 7. 实用类 ==================== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.flex {
+  display: flex;
+}
+
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+
+/* ==================== 8. 响应式设计 ==================== */
+@media (max-width: 768px) {
+  :root {
+    --space-4: 0.75rem;
+    --space-6: 1.25rem;
+    --space-8: 1.5rem;
+  }
+  
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  
+  .container {
+    padding: 0 var(--space-3);
+  }
+  
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==================== 9. 可访问性 ==================== */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==================== 10. 动画类 ==================== */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s var(--ease-in-out);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active {
+  transition: all 0.25s var(--ease-out);
+}
+
+.slide-up-leave-active {
+  transition: all 0.2s var(--ease-in);
+}
+
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* ==================== 11. 加载状态 ==================== */
+.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% { left: 100%; }
+}
+
+/* ==================== 12. 调试辅助 ==================== */
+.debug {
+  border: 1px solid red !important;
+  background: rgba(255, 0, 0, 0.05) !important;
+}
+
+.debug-grid {
+  background-image: linear-gradient(to right, rgba(255, 0, 0, 0.1) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}

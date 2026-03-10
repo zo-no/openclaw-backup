@@ -1,0 +1,42 @@
+{
+  "name": "@2en/clawly-plugins",
+  "version": "1.24.6",
+  "module": "index.ts",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2enai/clawly",
+    "directory": "plugins/clawly-plugins"
+  },
+  "dependencies": {
+    "zx": "npm:zx@8.8.5-lite"
+  },
+  "files": [
+    "command",
+    "gateway",
+    "lib",
+    "tools",
+    "index.ts",
+    "types.ts",
+    "types",
+    "auto-pair.ts",
+    "calendar.ts",
+    "config-setup.ts",
+    "cron-hook.ts",
+    "email.ts",
+    "gateway-fetch.ts",
+    "outbound.ts",
+    "model-gateway-setup.ts",
+    "skill-command-restore.ts",
+    "openclaw.plugin.json",
+    "internal"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

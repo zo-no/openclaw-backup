@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "socket": {
+    "path": "/Users/kualshown/.openclaw/exec-approvals.sock",
+    "token": "KsuxCM7nXITOcRyRG5udWxQ_3rC2qdZs"
+  },
+  "defaults": {},
+  "agents": {}
+}

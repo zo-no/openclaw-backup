@@ -1,0 +1,19 @@
+# Personal/runtime data
+memory/
+memory/**/*
+memory/*.log
+
+# Diaries and temporary
+diary/
+diary-insights/
+temp/
+
+# Local states
+data/user-state.json
+data/wake-up-state.json
+
+# Logs
+*.log
+
+# OS artifacts
+.DS_Store

@@ -1,0 +1,164 @@
+import { randomBytes, timingSafeEqual, scryptSync } from 'crypto';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { dirname } from 'path';
+import { AUTH_FILE, AUTH_SESSIONS_FILE, SESSION_EXPIRY, SECURE_COOKIES } from './config.mjs';
+
+function normalizeAuthSession(session) {
+  if (!session || typeof session !== 'object') return null;
+  return {
+    ...session,
+    role: session.role || 'owner',
+  };
+}
+
+function loadAuth() {
+  try {
+    return JSON.parse(readFileSync(AUTH_FILE, 'utf8'));
+  } catch (err) {
+    console.error('Failed to load auth.json:', err.message);
+    process.exit(1);
+  }
+}
+
+export const auth = loadAuth();
+
+export function loadAuthSessions() {
+  try {
+    if (!existsSync(AUTH_SESSIONS_FILE)) {
+      return new Map();
+    }
+    const data = JSON.parse(readFileSync(AUTH_SESSIONS_FILE, 'utf8'));
+    const map = new Map();
+    const now = Date.now();
+    let migrated = false;
+    for (const [token, session] of Object.entries(data)) {
+      if (session.expiry > now) {
+        const normalized = normalizeAuthSession(session);
+        if (normalized && normalized.role !== session.role) migrated = true;
+        if (normalized) map.set(token, normalized);
+      }
+    }
+    if (migrated) {
+      writeFileSync(AUTH_SESSIONS_FILE, JSON.stringify(Object.fromEntries(map), null, 2), 'utf8');
+    }
+    return map;
+  } catch (err) {
+    console.error('Failed to load auth-sessions.json:', err.message);
+    return new Map();
+  }
+}
+
+export function saveAuthSessions() {
+  try {
+    const configDir = dirname(AUTH_SESSIONS_FILE);
+    if (!existsSync(configDir)) {
+      mkdirSync(configDir, { recursive: true });
+    }
+    const data = Object.fromEntries(sessions);
+    writeFileSync(AUTH_SESSIONS_FILE, JSON.stringify(data, null, 2), 'utf8');
+  } catch (err) {
+    console.error('Failed to save auth-sessions.json:', err.message);
+  }
+}
+
+export const sessions = loadAuthSessions();
+
+export function verifyToken(inputToken) {
+  if (!inputToken || typeof inputToken !== 'string') return false;
+  // Re-read auth.json every time so generate-token takes effect without restart
+  let currentAuth;
+  try {
+    currentAuth = JSON.parse(readFileSync(AUTH_FILE, 'utf8'));
+  } catch {
+    return false;
+  }
+  const storedBuf = Buffer.from(currentAuth.token, 'hex');
+  const inputBuf = Buffer.from(inputToken, 'hex');
+  if (storedBuf.length !== inputBuf.length) return false;
+  return timingSafeEqual(storedBuf, inputBuf);
+}
+
+export function generateToken() {
+  return randomBytes(32).toString('hex');
+}
+
+export function hashPassword(password) {
+  const salt = randomBytes(16);
+  const N = 16384, r = 8, p = 1;
+  const hash = scryptSync(password, salt, 32, { N, r, p });
+  return `scrypt$${N}$${r}$${p}$${salt.toString('hex')}$${hash.toString('hex')}`;
+}
+
+export function verifyPassword(username, password) {
+  if (!username || !password) return false;
+  let currentAuth;
+  try {
+    currentAuth = JSON.parse(readFileSync(AUTH_FILE, 'utf8'));
+  } catch {
+    return false;
+  }
+  if (!currentAuth.username || !currentAuth.passwordHash) return false;
+  if (currentAuth.username !== username) return false;
+  const parts = currentAuth.passwordHash.split('$');
+  if (parts.length !== 6 || parts[0] !== 'scrypt') return false;
+  const [, N, r, p, saltHex, hashHex] = parts;
+  const salt = Buffer.from(saltHex, 'hex');
+  const storedHash = Buffer.from(hashHex, 'hex');
+  try {
+    const inputHash = scryptSync(password, salt, 32, { N: parseInt(N), r: parseInt(r), p: parseInt(p) });
+    return timingSafeEqual(storedHash, inputHash);
+  } catch {
+    return false;
+  }
+}
+
+export function parseCookies(cookieHeader) {
+  const cookies = {};
+  cookieHeader.split(';').forEach(cookie => {
+    const [key, value] = cookie.trim().split('=');
+    if (key && value) cookies[key] = value;
+  });
+  return cookies;
+}
+
+export function isAuthenticated(req) {
+  const cookies = parseCookies(req.headers.cookie || '');
+  const token = cookies.session_token;
+
+  if (!token) return false;
+
+  const session = sessions.get(token);
+  if (!session) return false;
+
+  if (Date.now() > session.expiry) {
+    sessions.delete(token);
+    saveAuthSessions();
+    return false;
+  }
+
+  return true;
+}
+
+/**
+ * Get the auth session data for a request (role, appId, visitorId, etc.).
+ * Returns null if not authenticated.
+ */
+export function getAuthSession(req) {
+  const cookies = parseCookies(req.headers.cookie || '');
+  const token = cookies.session_token;
+  if (!token) return null;
+  const session = sessions.get(token);
+  if (!session || Date.now() > session.expiry) return null;
+  return normalizeAuthSession(session);
+}
+
+export function setCookie(token) {
+  const expiry = new Date(Date.now() + SESSION_EXPIRY);
+  const secure = SECURE_COOKIES ? '; Secure' : '';
+  return `session_token=${token}; HttpOnly${secure}; SameSite=Strict; Path=/; Expires=${expiry.toUTCString()}`;
+}
+
+export function clearCookie() {
+  const secure = SECURE_COOKIES ? '; Secure' : '';
+  return `session_token=; HttpOnly${secure}; SameSite=Strict; Path=/; Max-Age=0`;
+}

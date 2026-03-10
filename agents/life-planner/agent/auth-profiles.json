@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "profiles": {
+    "minimax-cn:default": {
+      "type": "api_key",
+      "provider": "minimax-cn",
+      "key": "sk-cp-tjpDIU5Fqq1XXnYZAoQaQcz8X4Py0RGTTsAzOp4uzlIpgMGuAAMnFA7Kfs0-nE6xwcXSdrTozxWTM1VAn4BkMaeCtTg_9KYVsJ2dxm8rwmeYMpd5EvJmeYQ"
+    }
+  },
+  "lastGood": {
+    "minimax-cn": "minimax-cn:default"
+  },
+  "usageStats": {
+    "minimax-cn:default": {
+      "lastUsed": 1773074825737,
+      "errorCount": 0,
+      "lastFailureAt": 1772946943390
+    }
+  }
+}

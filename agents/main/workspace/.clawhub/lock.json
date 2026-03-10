@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "skills": {
+    "daily-ai-news-skill": {
+      "version": "0.1.0",
+      "installedAt": 1772389211187
+    },
+    "openclaw-router": {
+      "version": "0.1.0",
+      "installedAt": 1772390621844
+    },
+    "strict-self-improvement": {
+      "version": "1.0.2",
+      "installedAt": 1772721928330
+    },
+    "rss-aggregator": {
+      "version": "1.0.2",
+      "installedAt": 1772721930070
+    },
+    "news-feeds": {
+      "version": "1.0.1",
+      "installedAt": 1772391985094
+    },
+    "ai-news-zh": {
+      "version": "1.0.0",
+      "installedAt": 1772392827442
+    },
+    "elevenlabs-toolkit": {
+      "version": "1.0.0",
+      "installedAt": 1772394157011
+    },
+    "agent-architecture-guide": {
+      "version": "1.0.0",
+      "installedAt": 1772394169618
+    },
+    "smoke-test-generator": {
+      "version": "1.0.0",
+      "installedAt": 1772394183623
+    },
+    "api-cost-tracker": {
+      "version": "1.0.0",
+      "installedAt": 1772404926993
+    },
+    "daily-ai-news": {
+      "version": "0.1.0",
+      "installedAt": 1772407396332
+    },
+    "xiaohongshu-deep-research": {
+      "version": "1.2.1",
+      "installedAt": 1772721943408
+    },
+    "xiaohongshu-title": {
+      "version": "1.0.0",
+      "installedAt": 1772721944864
+    },
+    "xiaohongshu-publish": {
+      "version": "1.0.0",
+      "installedAt": 1772721946327
+    },
+    "feishu-bridge": {
+      "version": "1.0.0",
+      "installedAt": 1772722027337
+    },
+    "feishu-doc-manager": {
+      "version": "1.0.0",
+      "installedAt": 1772722029858
+    },
+    "rss-ai-reader": {
+      "version": "1.0.0",
+      "installedAt": 1772482062627
+    },
+    "x-twitter": {
+      "version": "2.3.1",
+      "installedAt": 1772721950101
+    },
+    "rss-digest": {
+      "version": "0.2.1",
+      "installedAt": 1772721951975
+    },
+    "mcp-hass": {
+      "version": "1.0.1",
+      "installedAt": 1772482215381
+    },
+    "openclaw-mcp-plugin": {
+      "version": "0.1.1",
+      "installedAt": 1772482218665
+    },
+    "openclaw-backup": {
+      "version": "1.0.0",
+      "installedAt": 1772482223900
+    },
+    "openclaw-server-secure-skill": {
+      "version": "1.0.0",
+      "installedAt": 1772482225824
+    },
+    "self-reflection": {
+      "version": "1.1.1",
+      "installedAt": 1772503314512
+    },
+    "memory": {
+      "version": "1.0.2",
+      "installedAt": 1772500487983
+    },
+    "weather": {
+      "version": "1.0.0",
+      "installedAt": 1772500489896
+    },
+    "mcp-skill": {
+      "version": "1.0.0",
+      "installedAt": 1772500494871
+    },
+    "playwright-mcp": {
+      "version": "1.0.0",
+      "installedAt": 1772500496867
+    },
+    "twitter-operations": {
+      "version": "1.0.0",
+      "installedAt": 1772500501478
+    },
+    "mia-twitter-stealth": {
+      "version": "1.0.0",
+      "installedAt": 1772500503918
+    },
+    "feishu-calendar": {
+      "version": "1.0.0",
+      "installedAt": 1772722032457
+    },
+    "rss-reader": {
+      "version": "1.0.0",
+      "installedAt": 1772500524825
+    },
+    "self-evolution": {
+      "version": "2.0.0",
+      "installedAt": 1772502161162
+    },
+    "human-writing": {
+      "version": "1.0.0",
+      "installedAt": 1772721969498
+    },
+    "ai-writing-humanizer": {
+      "version": "0.1.0",
+      "installedAt": 1772721971570
+    },
+    "automation-workflows": {
+      "version": "0.1.0",
+      "installedAt": 1772503644548
+    },
+    "productivity": {
+      "version": "1.0.3",
+      "installedAt": 1772503647621
+    },
+    "deep-research-pro": {
+      "version": "1.0.2",
+      "installedAt": 1772503649770
+    },
+    "recursive-self-improvement": {
+      "version": "1.0.0",
+      "installedAt": 1772503818609
+    },
+    "xhs-browser-ops": {
+      "version": "0.1.3",
+      "installedAt": 1772504012681
+    },
+    "agent-skills-context-engineering": {
+      "version": "1.2.0",
+      "installedAt": 1772505209026
+    },
+    "agent-council": {
+      "version": "1.0.0",
+      "installedAt": 1772505215113
+    },
+    "agent-evaluation": {
+      "version": "1.0.0",
+      "installedAt": 1772505219383
+    },
+    "atlassian-mcp": {
+      "version": "1.0.0",
+      "installedAt": 1772505224950
+    },
+    "filesystem-mcp": {
+      "version": "1.0.0",
+      "installedAt": 1772505238722
+    },
+    "ticktick-api": {
+      "version": "1.0.0",
+      "installedAt": 1772505607997
+    },
+    "elite-longterm-memory": {
+      "version": "1.2.3",
+      "installedAt": 1772505817411
+    },
+    "agent-directory": {
+      "version": "1.2.0",
+      "installedAt": 1772721989822
+    },
+    "agent-team-orchestration": {
+      "version": "1.0.0",
+      "installedAt": 1772505919651
+    },
+    "wechat-mp-writer-skill-mxx": {
+      "version": "1.0.0",
+      "installedAt": 1772509358965
+    },
+    "healthcheck": {
+      "version": "1.0.2",
+      "installedAt": 1772513026181
+    },
+    "writing": {
+      "version": "1.1.0",
+      "installedAt": 1772513036142
+    },
+    "create-subagent": {
+      "version": "1.0.1",
+      "installedAt": 1772558344838
+    },
+    "cctv-news-fetcher": {
+      "version": "1.0.0",
+      "installedAt": 1772582854345
+    },
+    "seo-content-writer": {
+      "version": "2.0.0",
+      "installedAt": 1772582859248
+    },
+    "wechat-mp-publisher": {
+      "version": "2.0.2",
+      "installedAt": 1772597753663
+    },
+    "feishu-common": {
+      "version": "1.0.1",
+      "installedAt": 1772722035252
+    },
+    "self-improvement": {
+      "version": "1.0.0",
+      "installedAt": 1772814008992
+    },
+    "market-research": {
+      "version": "1.0.0",
+      "installedAt": 1772814020827
+    },
+    "kuro-self-reflection": {
+      "version": "2.0.0",
+      "installedAt": 1772814035016
+    },
+    "focus-deep-work": {
+      "version": "1.0.0",
+      "installedAt": 1772814077937
+    },
+    "session-cost-tracker": {
+      "version": "1.0.0",
+      "installedAt": 1772814084056
+    },
+    "cost-governor": {
+      "version": "1.0.1",
+      "installedAt": 1772814089354
+    },
+    "data-analysis": {
+      "version": "1.0.0",
+      "installedAt": 1772814138397
+    },
+    "coding": {
+      "version": "1.0.3",
+      "installedAt": 1772814149628
+    },
+    "business-writing": {
+      "version": "0.1.0",
+      "installedAt": 1772814164062
+    },
+    "nodejs": {
+      "version": "1.0.1",
+      "installedAt": 1772815037052
+    },
+    "mac-compute-use": {
+      "version": "0.1.0",
+      "installedAt": 1772815047817
+    },
+    "mac-power-tools": {
+      "version": "1.0.7",
+      "installedAt": 1772815053055
+    },
+    "system-resource-monitor": {
+      "version": "1.0.0",
+      "installedAt": 1772815062555
+    },
+    "git": {
+      "version": "1.0.7",
+      "installedAt": 1772815113587
+    },
+    "macos-calendar": {
+      "version": "1.2.0",
+      "installedAt": 1772816244446
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "installedAt": 1772816254740
+    },
+    "reminder": {
+      "version": "0.1.1",
+      "installedAt": 1772816265356
+    },
+    "apple-reminders": {
+      "version": "1.0.0",
+      "installedAt": 1772816271810
+    },
+    "todo-management": {
+      "version": "1.1.3",
+      "installedAt": 1772816292254
+    },
+    "schedule": {
+      "version": "1.0.2",
+      "installedAt": 1772816301263
+    },
+    "macos-suite": {
+      "version": "0.2.3",
+      "installedAt": 1772816806218
+    },
+    "mac-tts": {
+      "version": "1.0.0",
+      "installedAt": 1772816811390
+    },
+    "apple-notes": {
+      "version": "1.0.0",
+      "installedAt": 1772816816248
+    },
+    "things-mac": {
+      "version": "1.0.0",
+      "installedAt": 1772816821327
+    },
+    "apple-calendar-macos": {
+      "version": "1.0.0",
+      "installedAt": 1772816831227
+    },
+    "automator": {
+      "version": "1.0.0",
+      "installedAt": 1772816837001
+    },
+    "timer": {
+      "version": "1.0.0",
+      "installedAt": 1772817203400
+    },
+    "sleep-wakeup-advisor": {
+      "version": "1.0.0",
+      "installedAt": 1772817228590
+    },
+    "content-strategy": {
+      "version": "0.1.0",
+      "installedAt": 1772830268903
+    },
+    "content-marketing": {
+      "version": "1.0.0",
+      "installedAt": 1772830276894
+    },
+    "continuous-user-research": {
+      "version": "1.0.3",
+      "installedAt": 1772830544556
+    },
+    "news-summary": {
+      "version": "1.0.1",
+      "installedAt": 1772830736439
+    },
+    "architecture-patterns": {
+      "version": "1.0.0",
+      "installedAt": 1772906731641
+    },
+    "system-design-solver": {
+      "version": "2.0.0",
+      "installedAt": 1772906739761
+    },
+    "devops": {
+      "version": "1.0.0",
+      "installedAt": 1772907612598
+    },
+    "security-audit-toolkit": {
+      "version": "1.0.0",
+      "installedAt": 1772907624136
+    },
+    "kubernetes-devops": {
+      "version": "1.0.0",
+      "installedAt": 1772907634077
+    },
+    "performance-profiler": {
+      "version": "1.0.0",
+      "installedAt": 1772907645262
+    },
+    "database-operations": {
+      "version": "1.0.0",
+      "installedAt": 1772907652025
+    },
+    "api-gateway": {
+      "version": "1.0.61",
+      "installedAt": 1772907671008
+    },
+    "docker-essentials": {
+      "version": "1.0.0",
+      "installedAt": 1772907685154
+    },
+    "superdesign": {
+      "version": "1.0.0",
+      "installedAt": 1772915116340
+    },
+    "ui-audit": {
+      "version": "1.0.1",
+      "installedAt": 1772915134631
+    }
+  }
+}

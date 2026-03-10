@@ -1,0 +1,64 @@
+{
+  "id": "clawly-plugins",
+  "name": "Clawly Plugins",
+  "description": "Clawly utility RPC methods (clawly.*): file access, presence, push notifications, agent messaging, memory browser, and ClawHub CLI bridge.",
+  "version": "0.3.0",
+  "uiHints": {
+    "memoryDir": {
+      "label": "Memory directory",
+      "help": "Absolute path to the memory directory containing .md files. Defaults to <OPENCLAW_WORKSPACE>/memory.",
+      "placeholder": "/data/memory"
+    },
+    "bin": {
+      "label": "clawhub binary",
+      "help": "Command to run (must be in PATH on the gateway host).",
+      "placeholder": "clawhub"
+    },
+    "defaultDir": {
+      "label": "Default skills dir",
+      "help": "Maps to `clawhub --dir` when not provided per-call.",
+      "placeholder": "skills"
+    },
+    "defaultNoInput": {
+      "label": "Default no-input",
+      "help": "If true, adds `--no-input` unless the tool call overrides it.",
+      "advanced": true
+    },
+    "defaultTimeoutMs": {
+      "label": "Default timeout (ms)",
+      "help": "Default command timeout for most tool calls.",
+      "advanced": true
+    },
+    "configPath": {
+      "label": "CLAWHUB_CONFIG_PATH",
+      "help": "Where the ClawHub CLI stores auth/config. Defaults to `<OPENCLAW_STATE_DIR>/clawhub/config.json`.",
+      "advanced": true,
+      "placeholder": "~/.openclaw/clawhub/config.json"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "memoryDir": { "type": "string", "minLength": 1 },
+      "bin": { "type": "string", "minLength": 1 },
+      "defaultDir": { "type": "string", "minLength": 1 },
+      "defaultNoInput": { "type": "boolean" },
+      "defaultTimeoutMs": { "type": "number", "minimum": 1000 },
+      "configPath": { "type": "string" },
+      "skillGatewayBaseUrl": { "type": "string" },
+      "skillGatewayToken": { "type": "string" },
+      "modelGatewayBaseUrl": { "type": "string" },
+      "modelGatewayToken": { "type": "string" },
+      "agentId": { "type": "string" },
+      "agentName": { "type": "string" },
+      "workspaceDir": { "type": "string" },
+      "defaultModel": { "type": "string" },
+      "defaultImageModel": { "type": "string" },
+      "sessionMainKey": { "type": "string" },
+      "elevenlabsApiKey": { "type": "string" },
+      "elevenlabsVoiceId": { "type": "string" }
+    },
+    "required": []
+  }
+}

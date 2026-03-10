@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "mode": "hourly",
+  "every_minutes": 60,
+  "at_times": [],
+  "quiet": { "start": "23:00", "end": "08:00" },
+  "message": "指挥官，整点了！该看一眼微信了！",
+  "state_key": "focus.reminder_wechat"
+}

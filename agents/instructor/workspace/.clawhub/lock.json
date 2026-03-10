@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "skills": {
+    "skill-guard": {
+      "version": "1.0.2",
+      "installedAt": 1772506954469
+    },
+    "skill-update": {
+      "version": "1.0.0",
+      "installedAt": 1772506963764
+    },
+    "feishu-memory-recall": {
+      "version": "2.0.0",
+      "installedAt": 1772507012816
+    },
+    "code-review": {
+      "version": "1.0.0",
+      "installedAt": 1772507027970
+    },
+    "ocft": {
+      "version": "1.1.2",
+      "installedAt": 1772508122321
+    },
+    "unibase-membase": {
+      "version": "1.0.0",
+      "installedAt": 1772508127285
+    },
+    "app-builder": {
+      "version": "1.0.0",
+      "installedAt": 1772508136319
+    },
+    "feishu-bitable": {
+      "version": "1.0.0",
+      "installedAt": 1772509328037
+    },
+    "github": {
+      "version": "1.0.0",
+      "installedAt": 1772509332265
+    },
+    "feishu-doc-manager": {
+      "version": "1.0.0",
+      "installedAt": 1772509340896
+    },
+    "productivity": {
+      "version": "1.0.3",
+      "installedAt": 1772511742711
+    },
+    "feishu-messaging": {
+      "version": "0.0.3",
+      "installedAt": 1772509352766
+    },
+    "self-improving-agent": {
+      "version": "1.0.11",
+      "installedAt": 1772510661316
+    },
+    "proactive-agent": {
+      "version": "3.1.0",
+      "installedAt": 1772510665909
+    },
+    "auto-updater": {
+      "version": "1.0.0",
+      "installedAt": 1772510674937
+    },
+    "byterover": {
+      "version": "2.0.0",
+      "installedAt": 1772510679685
+    },
+    "humanizer": {
+      "version": "1.0.0",
+      "installedAt": 1772510684910
+    },
+    "deep-research-pro": {
+      "version": "1.0.2",
+      "installedAt": 1772534228602
+    },
+    "todoist": {
+      "version": "0.2.1",
+      "installedAt": 1772534229844
+    },
+    "slack": {
+      "version": "1.0.0",
+      "installedAt": 1772534231149
+    },
+    "rescuetime": {
+      "version": "1.0.0",
+      "installedAt": 1772534232813
+    },
+    "news-summary": {
+      "version": "1.0.1",
+      "installedAt": 1772534234331
+    },
+    "ddg-web-search": {
+      "version": "1.0.0",
+      "installedAt": 1772534235681
+    },
+    "writing": {
+      "version": "1.1.0",
+      "installedAt": 1772534237526
+    },
+    "healthcheck": {
+      "version": "1.0.2",
+      "installedAt": 1772513073317
+    },
+    "social-media-scheduler": {
+      "version": "1.0.0",
+      "installedAt": 1772534240029
+    },
+    "afrexai-productivity-system": {
+      "version": "1.0.0",
+      "installedAt": 1772534241649
+    },
+    "adhd-daily-planner": {
+      "version": "1.0.0",
+      "installedAt": 1772841977857
+    },
+    "quality-manager-qmr": {
+      "version": "1.0.0",
+      "installedAt": 1772534245358
+    },
+    "mcp-hass": {
+      "version": "1.0.1",
+      "installedAt": 1772534246637
+    },
+    "clickup-mcp": {
+      "version": "1.0.0",
+      "installedAt": 1772534248356
+    },
+    "snowflake-mcp": {
+      "version": "2.0.2",
+      "installedAt": 1772534250120
+    },
+    "atlassian-mcp": {
+      "version": "1.0.0",
+      "installedAt": 1772534251742
+    },
+    "openclaw-profanity": {
+      "version": "1.0.0",
+      "installedAt": 1772523832415
+    },
+    "mem0": {
+      "version": "1.0.0",
+      "installedAt": 1772523929464
+    },
+    "engram": {
+      "version": "0.2.1",
+      "installedAt": 1772523986657
+    },
+    "unbrowse-openclaw": {
+      "version": "1.0.0",
+      "installedAt": 1772524009174
+    },
+    "business-writing": {
+      "version": "0.1.0",
+      "installedAt": 1772530408716
+    },
+    "writing-assistant": {
+      "version": "0.1.0",
+      "installedAt": 1772530413345
+    },
+    "feishu-leave-request": {
+      "version": "1.0.1",
+      "installedAt": 1772551391139
+    },
+    "daily-news": {
+      "version": "1.0.0",
+      "installedAt": 1772530423746
+    },
+    "academic-writing": {
+      "version": "1.0.0",
+      "installedAt": 1772530428158
+    },
+    "focus-deep-work": {
+      "version": "1.0.0",
+      "installedAt": 1772534278034
+    },
+    "time-management-2": {
+      "version": "0.1.0",
+      "installedAt": 1772534282987
+    },
+    "productivity-skill": {
+      "version": "2.7.0",
+      "installedAt": 1772534290681
+    },
+    "agent-directory": {
+      "version": "1.2.0",
+      "installedAt": 1772538103779
+    },
+    "agent-team-orchestration": {
+      "version": "1.0.0",
+      "installedAt": 1772558878547
+    },
+    "ai-agent-helper": {
+      "version": "1.0.0",
+      "installedAt": 1772703384461
+    },
+    "feishu-docx-powerwrite": {
+      "version": "0.1.0",
+      "installedAt": 1772538125080
+    },
+    "elite-tools": {
+      "version": "0.0.1",
+      "installedAt": 1772538189290
+    },
+    "calendar": {
+      "version": "1.0.0",
+      "installedAt": 1772551380631
+    },
+    "content-marketing": {
+      "version": "1.0.0",
+      "installedAt": 1772547718220
+    },
+    "rss-reader": {
+      "version": "1.0.0",
+      "installedAt": 1772547723672
+    },
+    "memory-hygiene": {
+      "version": "1.0.0",
+      "installedAt": 1772701401703
+    },
+    "elite-longterm-memory": {
+      "version": "1.2.3",
+      "installedAt": 1772618643499
+    },
+    "weather": {
+      "version": "1.0.0",
+      "installedAt": 1772631139707
+    },
+    "cctv-news-fetcher": {
+      "version": "1.0.0",
+      "installedAt": 1772550226066
+    },
+    "google-weather": {
+      "version": "1.2.0",
+      "installedAt": 1772550230328
+    },
+    "todo-skill": {
+      "version": "1.0.0",
+      "installedAt": 1772550234773
+    },
+    "social-media-agent": {
+      "version": "1.0.0",
+      "installedAt": 1772550250446
+    },
+    "lark-calendar": {
+      "version": "1.0.0",
+      "installedAt": 1772551386317
+    },
+    "copywriter": {
+      "version": "1.1.0",
+      "installedAt": 1772551400659
+    },
+    "feishu-sheets-skill": {
+      "version": "1.0.0",
+      "installedAt": 1772551404950
+    },
+    "stock-daily-report": {
+      "version": "1.0.3",
+      "installedAt": 1772555349355
+    },
+    "mcp-server-discovery": {
+      "version": "1.0.0",
+      "installedAt": 1772755694876
+    },
+    "agent": {
+      "version": "1.0.0",
+      "installedAt": 1772555394091
+    },
+    "automation-workflows": {
+      "version": "0.1.0",
+      "installedAt": 1772559286893
+    },
+    "x-post-automation": {
+      "version": "1.0.0",
+      "installedAt": 1772555549910
+    },
+    "web-deploy-github": {
+      "version": "1.0.0",
+      "installedAt": 1772555567891
+    },
+    "self-reflection": {
+      "version": "1.1.1",
+      "installedAt": 1772556540784
+    },
+    "self-evolve": {
+      "version": "1.0.0",
+      "installedAt": 1772556543194
+    },
+    "subagent-driven-development": {
+      "version": "0.1.0",
+      "installedAt": 1772558866275
+    },
+    "openclaw-agent-optimize": {
+      "version": "1.2.0",
+      "installedAt": 1772558880865
+    },
+    "playwright-mcp": {
+      "version": "1.0.0",
+      "installedAt": 1772559317995
+    },
+    "mcp-skill": {
+      "version": "1.0.0",
+      "installedAt": 1772559322771
+    },
+    "tool-finder": {
+      "version": "1.7.0",
+      "installedAt": 1772560182686
+    },
+    "feishu-bridge": {
+      "version": "1.0.0",
+      "installedAt": 1772568288442
+    },
+    "feishu-card": {
+      "version": "1.4.11",
+      "installedAt": 1772568302027
+    },
+    "dhmz-weather": {
+      "version": "1.0.0",
+      "installedAt": 1772569407529
+    },
+    "security-auditor": {
+      "version": "1.0.0",
+      "installedAt": 1772569415675
+    },
+    "apple-health-skill": {
+      "version": "1.0.0",
+      "installedAt": 1772569424828
+    },
+    "health-guardian": {
+      "version": "1.0.0",
+      "installedAt": 1772569426925
+    },
+    "email-to-calendar": {
+      "version": "1.13.1",
+      "installedAt": 1772571851717
+    },
+    "neural-memory": {
+      "version": "1.0.0",
+      "installedAt": 1772571856602
+    },
+    "agent-memory": {
+      "version": "1.0.0",
+      "installedAt": 1772571860854
+    },
+    "memory-tiering": {
+      "version": "1.0.0",
+      "installedAt": 1772571864682
+    },
+    "memory-setup": {
+      "version": "1.0.0",
+      "installedAt": 1772571872612
+    },
+    "article-writer": {
+      "version": "1.0.0",
+      "installedAt": 1772574116022
+    },
+    "justcalendar": {
+      "version": "1.0.2",
+      "installedAt": 1772574120711
+    },
+    "garmin-connect-pro": {
+      "version": "1.3.0",
+      "installedAt": 1772574129320
+    },
+    "flowcrawl": {
+      "version": "1.0.1",
+      "installedAt": 1772618665231
+    },
+    "a2achat": {
+      "version": "2.0.9",
+      "installedAt": 1772574141108
+    },
+    "n8n-workflow-automation": {
+      "version": "1.0.0",
+      "installedAt": 1772575370881
+    },
+    "weather-api": {
+      "version": "2.1.0",
+      "installedAt": 1772575374517
+    },
+    "news-aggregator": {
+      "version": "1.0.3",
+      "installedAt": 1772575378965
+    },
+    "morning-manifesto": {
+      "version": "1.0.0",
+      "installedAt": 1772618670167
+    },
+    "news-aggregator-skill-2": {
+      "version": "0.1.0",
+      "installedAt": 1772576470587
+    },
+    "skill-builder": {
+      "version": "1.0.5",
+      "installedAt": 1772576474880
+    },
+    "writing-skills": {
+      "version": "0.1.0",
+      "installedAt": 1772576479499
+    },
+    "skill-miner": {
+      "version": "1.0.0",
+      "installedAt": 1772576483669
+    },
+    "arxiv-skill-learning": {
+      "version": "1.0.0",
+      "installedAt": 1772576488407
+    },
+    "self-improving": {
+      "version": "1.1.3",
+      "installedAt": 1772616959337
+    },
+    "agent-security-monitor": {
+      "version": "1.1.0",
+      "installedAt": 1772618658552
+    },
+    "system-resource-monitor": {
+      "version": "1.0.0",
+      "installedAt": 1772669155845
+    },
+    "logging-observability": {
+      "version": "0.1.0",
+      "installedAt": 1772669167358
+    },
+    "sqlite": {
+      "version": "1.0.0",
+      "installedAt": 1772669201641
+    },
+    "subagent-development": {
+      "version": "1.0.0",
+      "installedAt": 1772700725830
+    },
+    "wells1137-skill-updater": {
+      "version": "1.0.0",
+      "installedAt": 1772700739133
+    },
+    "prompt-engineering-expert": {
+      "version": "1.0.0",
+      "installedAt": 1772701395031
+    },
+    "prompt-enhancer": {
+      "version": "1.0.1",
+      "installedAt": 1772701397302
+    },
+    "prompt-assemble": {
+      "version": "1.0.4",
+      "installedAt": 1772701399635
+    },
+    "session-memory": {
+      "version": "1.1.0",
+      "installedAt": 1772701403904
+    },
+    "skill-creator": {
+      "version": "0.1.0",
+      "installedAt": 1772703376966
+    },
+    "agent-training": {
+      "version": "1.0.0",
+      "installedAt": 1772703379421
+    },
+    "agent-evaluation": {
+      "version": "1.0.0",
+      "installedAt": 1772703381832
+    },
+    "data-analyst": {
+      "version": "1.0.0",
+      "installedAt": 1772705025846
+    },
+    "csv-pipeline": {
+      "version": "1.0.0",
+      "installedAt": 1772705037199
+    },
+    "pdf-to-structured": {
+      "version": "2.0.0",
+      "installedAt": 1772705048388
+    },
+    "database-operations": {
+      "version": "1.0.0",
+      "installedAt": 1772705061114
+    },
+    "sql-pro": {
+      "version": "0.1.0",
+      "installedAt": 1772705103768
+    },
+    "tushare-finance": {
+      "version": "2.0.6",
+      "installedAt": 1772708899058
+    },
+    "quant-trading-cn": {
+      "version": "1.0.0",
+      "installedAt": 1772708904374
+    },
+    "fundamental-stock-analysis": {
+      "version": "1.0.5",
+      "installedAt": 1772708908916
+    },
+    "portfolio-manager": {
+      "version": "0.1.0",
+      "installedAt": 1772708914075
+    },
+    "cost-governor": {
+      "version": "1.0.1",
+      "installedAt": 1772755683238
+    },
+    "session-cost-tracker": {
+      "version": "1.0.0",
+      "installedAt": 1772755687808
+    },
+    "notion": {
+      "version": "1.0.0",
+      "installedAt": 1772791453647
+    },
+    "linear": {
+      "version": "1.0.0",
+      "installedAt": 1772791460504
+    },
+    "telegram": {
+      "version": "1.0.1",
+      "installedAt": 1772791469522
+    },
+    "discord": {
+      "version": "1.0.1",
+      "installedAt": 1772791474155
+    },
+    "obsidian": {
+      "version": "1.0.0",
+      "installedAt": 1772841973207
+    },
+    "nano-pdf": {
+      "version": "1.0.0",
+      "installedAt": 1772791526150
+    },
+    "mac-tts": {
+      "version": "1.0.0",
+      "installedAt": 1772791535027
+    },
+    "kokoro-tts": {
+      "version": "0.1.0",
+      "installedAt": 1772791540964
+    },
+    "journal": {
+      "version": "1.0.0",
+      "installedAt": 1772841969129
+    }
+  }
+}

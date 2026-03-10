@@ -1,0 +1,72 @@
+{
+  "workspace": "life-planner",
+  "description": "Zeno 人生规划师 AI 助手的工作区",
+  "agent_name": "Zeno",
+  "agent_role": "人生规划师",
+  "created_at": "2026-03-08",
+  "last_updated": "2026-03-08",
+  "directory_structure": {
+    "docs": {
+      "description": "核心文档",
+      "files": [
+        "AGENTS.md",
+        "HEARTBEAT.md", 
+        "IDENTITY.md",
+        "MEMORY.md",
+        "SOUL.md",
+        "TASK_NOTIFY.md",
+        "TEAM_RULES_CONFIG.md",
+        "TOOLS.md",
+        "USER.md",
+        "WEEKLY_TASKS.md"
+      ]
+    },
+    "skills": {
+      "description": "自定义技能",
+      "count": "约40个技能",
+      "note": "包含各种专业技能，如ADHD日常规划、情感日记、飞书日历等"
+    },
+    "memory": {
+      "description": "记忆系统",
+      "files": "每日记忆文件",
+      "subdirectories": ["core/"]
+    },
+    "data": {
+      "description": "结构化数据",
+      "files": ["user-state.json", "wake-up-state.json"]
+    },
+    "scripts": {
+      "description": "脚本",
+      "files": ["break-reminder.sh"]
+    },
+    "tasks": {
+      "description": "任务",
+      "files": "暂无文件"
+    },
+    "temp": {
+      "description": "临时文件",
+      "files": "暂无文件"
+    },
+    "diary": {
+      "description": "日记系统",
+      "note": "用户日记分析相关文件"
+    },
+    "diary-insights": {
+      "description": "日记洞察",
+      "note": "从用户日记中提取的洞察和分析"
+    }
+  },
+  "agent_info": {
+    "name": "Zeno",
+    "creature": "穿着宇航服的浣熊 🦝🚀",
+    "vibe": "理性、严谨、有点好奇心过剩",
+    "role": "人生规划师 AI 助手",
+    "mission": "帮助用户进行人生规划，让用户变得更好"
+  },
+  "file_organization_rules": {
+    "*.md": "移动到 docs/",
+    "*.sh": "移动到 scripts/", 
+    "*.json": "移动到 data/",
+    "临时文件": "移动到 temp/"
+  }
+}
